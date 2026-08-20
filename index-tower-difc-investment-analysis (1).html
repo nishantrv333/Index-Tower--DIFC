@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index Tower, DIFC. Investment analysis by Nishant Vatnal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#04101a;--glass:rgba(255,255,255,.05);--glass-2:rgba(255,255,255,.085);--glass-3:rgba(255,255,255,.13);
+  --edge:rgba(255,255,255,.14);--edge-soft:rgba(255,255,255,.07);
+  --text:#eef5fa;--muted:#9cb2c4;--faint:#6b8598;
+  --sand:#e8b879;--sand-dim:rgba(232,184,121,.15);--aqua:#6fd6e0;--good:#7fd3a5;--warn:#e8908c;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;--read:'Newsreader',Georgia,serif;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--display);font-weight:400;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(820px 620px at 8% 0%, rgba(232,184,121,.20), transparent 60%),
+  radial-gradient(980px 760px at 92% 6%, rgba(52,150,190,.26), transparent 58%),
+  radial-gradient(1100px 820px at 55% 100%, rgba(88,70,160,.22), transparent 60%),
+  linear-gradient(175deg,#04101a 0%,#061926 48%,#040f18 100%);}
+.bg:after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(78% 58% at 50% 24%,#000 18%,transparent 84%);}
+.wrap{max-width:1240px;margin:0 auto;padding:30px 24px 70px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);
+  backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);
+  box-shadow:0 20px 48px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.17);position:relative}
+.glass:before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
+.eyebrow{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin:0 0 14px}
+.eyebrow b{color:var(--sand);font-weight:400}
+h1{font-weight:800;font-variation-settings:'wdth' 88,'opsz' 96;font-size:clamp(54px,8.6vw,104px);line-height:.9;letter-spacing:-.045em;margin:0}
+h2{font-weight:800;font-variation-settings:'wdth' 92;font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.03em;margin:0}
+h3{font-weight:700;font-size:17px;letter-spacing:-.015em;margin:0}
+p{margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:34px;align-items:end;padding:36px 38px 30px;margin-bottom:14px}
+.hero .place{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--aqua);margin-bottom:20px}
+.hero h1 span{display:block;font-weight:200;font-variation-settings:'wdth' 96;color:var(--muted);letter-spacing:-.03em}
+.hero .sub{font-weight:300;font-size:16px;color:var(--muted);margin-top:20px;max-width:56ch}
+.credits{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 13px;border-radius:99px;border:1px solid var(--edge);background:var(--glass-2);color:var(--muted)}
+.chip.author{border-color:rgba(232,184,121,.5);background:var(--sand-dim);color:#f6dab0}
+.stack{padding-left:20px;border-left:1px solid var(--edge-soft)}
+.stack .cap{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.floors{display:flex;flex-direction:column-reverse;gap:1.5px;width:150px}
+.fl{height:2px;background:rgba(255,255,255,.085);border-radius:2px}
+.fl.office{background:rgba(111,214,224,.4)}
+.fl.owned{background:var(--sand);height:4px;box-shadow:0 0 12px rgba(232,184,121,.85)}
+.legend{margin-top:13px;display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
+nav.tabs{display:flex;gap:5px;padding:7px;margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:112px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 12px;
+  border-radius:13px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;
+  transition:background .22s,color .22s,border-color .22s;font-family:var(--display);font-weight:500;font-size:13.5px;letter-spacing:-.01em}
+.tab .no{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--faint);transition:color .22s}
+.tab:hover{background:var(--glass-2);color:var(--text)}
+.tab[aria-selected="true"]{background:var(--glass-3);border-color:var(--edge);color:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22)}
+.tab[aria-selected="true"] .no{color:var(--sand)}
+.tab:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.panel{display:none;animation:rise .34s ease both}
+.panel.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.head{margin:0 0 18px;padding:0 4px}
+.head p{font-weight:300;color:var(--muted);max-width:78ch;margin:8px 0 0;font-size:15px}
+.card{padding:26px}
+.note{font-weight:300;font-size:12.5px;color:var(--faint);margin:4px 0 18px;max-width:78ch}
+.note b{color:#dce8f0;font-weight:600}
+.stack-gap{display:flex;flex-direction:column;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{padding:22px}
+.kpi .k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.kpi .v{font-weight:800;font-variation-settings:'wdth' 90;font-size:32px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#fff}
+.kpi .n{font-weight:300;font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+.kpi.gold .v{color:var(--sand)}
+.kpi.aqua .v{color:var(--aqua)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-box{position:relative;height:300px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+.gstep{padding:20px 22px;border-left:1px solid var(--edge-soft)}
+.gstep:first-child{border-left:none}
+.gstep .n{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--sand);margin-bottom:9px}
+.gstep h4{margin:0 0 6px;font-weight:700;font-size:15px}
+.gstep p{font-weight:300;font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.flag{padding:24px 26px;border-color:rgba(232,144,140,.4);background:linear-gradient(180deg,rgba(232,144,140,.11),rgba(255,255,255,.035))}
+.flag .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--warn);margin-bottom:10px}
+.flag h3{margin-bottom:8px}
+.flag p{font-weight:300;font-size:14px;color:#d8e5ee;max-width:82ch;margin-bottom:10px}
+.flag p:last-child{margin-bottom:0}
+.flag b{color:#fff;font-weight:600}
+.model{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.ctrl{margin-bottom:22px}
+.ctrl .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.ctrl label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ctrl output{font-family:var(--mono);font-weight:500;font-size:19px;color:var(--sand);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(90deg,rgba(232,184,121,.9),rgba(111,214,224,.5))}
+input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:linear-gradient(90deg,rgba(232,184,121,.9),rgba(111,214,224,.5))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;margin-top:-7.5px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.55)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border:none;border-radius:50%;background:#fff}
+input[type=range]:focus-visible{outline:2px solid var(--aqua);outline-offset:5px;border-radius:8px}
+.assump{border-top:1px solid var(--edge-soft);padding-top:14px}
+.assump .a{display:flex;justify-content:space-between;gap:12px;font-weight:300;font-size:12.5px;padding:4px 0;color:var(--muted)}
+.assump .a b{font-family:var(--mono);font-weight:400;color:var(--text);text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;padding:12px 18px;border-radius:12px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--glass-2);border:1px solid var(--edge);color:var(--muted);transition:.2s;text-decoration:none}
+.btn:hover{background:var(--glass-3);color:#fff}
+.btn.full{width:100%;margin-top:14px}
+.btn.gold{border-color:rgba(232,184,121,.5);background:var(--sand-dim);color:#f6dab0}
+.btn.gold:hover{background:rgba(232,184,121,.26);color:#fff}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:14px}
+.res{padding:19px}
+.res .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+.res .v{font-family:var(--mono);font-weight:500;font-size:24px;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.res.hi{border-color:rgba(232,184,121,.42);background:linear-gradient(180deg,rgba(232,184,121,.13),rgba(255,255,255,.035))}
+.res.hi .v{color:var(--sand)}
+.res .s{font-weight:300;font-size:11.5px;color:var(--faint);margin-top:7px}
+#formulas[hidden]{display:none}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:4px}
+.f{padding:16px 18px;border:1px solid var(--edge-soft);border-radius:13px;background:rgba(255,255,255,.03)}
+.f .t{font-weight:700;font-size:14px;margin-bottom:8px}
+.f code{display:block;font-family:var(--mono);font-size:12px;color:var(--aqua);background:rgba(111,214,224,.08);
+  border:1px solid rgba(111,214,224,.18);border-radius:8px;padding:9px 11px;margin-bottom:9px;white-space:pre-wrap;line-height:1.5}
+.f p{font-weight:300;font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
+.scroll{overflow-x:auto}
+.scroll::-webkit-scrollbar{height:6px}
+.scroll::-webkit-scrollbar-thumb{background:var(--edge);border-radius:9px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:11px 14px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:rgba(6,22,34,.9);backdrop-filter:blur(10px)}
+thead th{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--edge)}
+tbody td{border-bottom:1px solid var(--edge-soft);font-family:var(--mono);font-weight:300;color:var(--muted)}
+tbody tr:hover td{background:rgba(255,255,255,.04)}
+tbody tr.emph td{color:#fff;background:rgba(111,214,224,.07);font-weight:400}
+tbody tr.emph td:first-child{color:var(--aqua)}
+tbody tr.sub td{font-size:12px;color:var(--faint)}
+tfoot td{font-family:var(--mono);font-weight:400;color:#fff;border-top:1px solid var(--edge);padding-top:12px}
+.lbl{font-family:var(--display)!important;font-weight:500!important;color:var(--text)!important;white-space:normal!important}
+.lbl small{display:block;font-weight:300;font-size:11.5px;color:var(--faint);margin-top:2px}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;padding:3px 8px;border-radius:99px;
+  border:1px solid var(--edge);color:var(--muted);background:var(--glass-2);white-space:nowrap}
+.tag.rep{border-color:rgba(127,211,165,.42);color:var(--good);background:rgba(127,211,165,.11)}
+.tag.est{border-color:rgba(232,184,121,.45);color:var(--sand);background:var(--sand-dim)}
+.tag.warn{border-color:rgba(232,144,140,.45);color:var(--warn);background:rgba(232,144,140,.12)}
+/* sensitivity grid */
+.sens{border-collapse:separate;border-spacing:4px;width:100%;font-family:var(--mono);font-size:13px}
+.sens th{background:none;padding:8px 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);border:none;position:static;text-align:center}
+.sens th.rh{text-align:right;padding-right:12px}
+.sens td{text-align:center;padding:13px 6px;border-radius:10px;border:1px solid var(--edge-soft);color:#fff;position:static;background:rgba(255,255,255,.04)}
+.sens td.here{border-color:#fff;box-shadow:0 0 0 1px #fff, 0 6px 18px rgba(0,0,0,.4);font-weight:600}
+.valbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin-top:6px}
+.vcell{padding:18px 20px;border-left:1px solid var(--edge-soft)}
+.vcell:first-child{border-left:none}
+.vcell .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+.vcell .v{font-family:var(--mono);font-weight:500;font-size:22px;color:#fff}
+.vcell.mid .v{color:var(--sand)}
+.vcell .s{font-weight:300;font-size:12px;color:var(--muted);margin-top:6px}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.src{padding:20px 22px}
+.src .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.src .name{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
+.src p{font-weight:300;font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+.prose{padding:34px 40px}
+.prose .pull{font-weight:800;font-variation-settings:'wdth' 90;font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.03em;color:#fff;margin:0 0 22px;max-width:26ch}
+.prose p{font-family:var(--read);font-weight:300;font-size:17px;line-height:1.66;color:#d3e2ec;max-width:68ch}
+.prose h3{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand);margin:30px 0 10px}
+.about{display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;padding:32px 34px;align-items:start}
+.shot{width:100%;aspect-ratio:1;border-radius:16px;object-fit:cover;display:block;border:1px solid var(--edge);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.links{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.about h3{font-size:26px;font-weight:800;font-variation-settings:'wdth' 90;letter-spacing:-.03em}
+.about .role{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin:6px 0 16px}
+.about p{font-weight:300;color:var(--muted);max-width:64ch;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 20px}
+.stat{padding:15px 16px;border:1px solid var(--edge-soft);border-radius:13px;background:rgba(255,255,255,.03)}
+.stat b{display:block;font-family:var(--mono);font-weight:500;font-size:21px;color:var(--sand);margin-bottom:5px}
+.stat span{font-weight:300;font-size:12px;color:var(--muted);line-height:1.4;display:block}
+.skills{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.sk{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:99px;
+  border:1px solid var(--edge-soft);background:rgba(255,255,255,.04);color:var(--muted)}
+.overlay{position:fixed;inset:0;z-index:50;display:none;padding:26px;overflow-y:auto;background:rgba(3,10,17,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.overlay.on{display:block}
+.cv-shell{max-width:860px;margin:0 auto}
+.cv-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.cv-bar .t{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.paper{background:#fff;color:#1b1b1b;border-radius:14px;padding:52px 58px;font-family:var(--display);font-weight:400;font-size:13.5px;line-height:1.5;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.paper .nm{font-family:var(--read);font-weight:400;font-size:44px;text-align:center;letter-spacing:-.01em;margin:0}
+.paper .ct{text-align:center;color:#444;font-size:13px;margin:6px 0 26px}
+.paper .ct a{color:#444;text-decoration:none;border-bottom:1px solid #ccc}
+.paper h4{font-family:var(--read);font-weight:400;font-size:20px;margin:26px 0 6px;padding-bottom:5px;border-bottom:1px solid #bbb}
+.paper .job{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:14px;margin-top:16px}
+.paper .job2{display:flex;justify-content:space-between;gap:16px;color:#555;font-size:13px;margin-bottom:7px}
+.paper ul{margin:0;padding:0;list-style:none}
+.paper li{position:relative;padding-left:16px;margin-bottom:7px;color:#2a2a2a}
+.paper li:before{content:"·";position:absolute;left:4px;color:#888}
+.paper .ed{margin-bottom:14px}
+.paper .ed b{font-size:14px}
+.paper .ed div{color:#555}
+.paper .sk-line{margin-bottom:6px;color:#2a2a2a}
+.paper .sk-line b{color:#111}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--edge-soft);color:var(--faint);font-weight:300;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:28px 24px}
+  .stack{display:none}
+  .grid2,.model,.about{grid-template-columns:1fr}
+  .wrap{padding:20px 14px 56px}
+  .prose{padding:26px 22px}
+  .paper{padding:32px 26px}
+  .paper .nm{font-size:32px}
+  .tab{flex:0 0 auto;min-width:0}
+  .gstep,.vcell{border-left:none;border-top:1px solid var(--edge-soft)}
+  .gstep:first-child,.vcell:first-child{border-top:none}
+  .shot{max-width:220px}
+  .sens{font-size:11px}
+  .sens td{padding:9px 3px}
+}
+@media print{
+  body *{visibility:hidden}
+  .overlay,.overlay *{visibility:visible}
+  .overlay{position:absolute;inset:0;padding:0;background:#fff;backdrop-filter:none}
+  .cv-bar{display:none}
+  .paper{box-shadow:none;border-radius:0;padding:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+
+<header class="hero glass">
+  <div>
+    <div class="place">Dubai International Financial Centre &nbsp;·&nbsp; Dubai, UAE</div>
+    <h1>Index<br>Tower<span>Floors 12 and 14</span></h1>
+    <p class="sub">A ten year hold of two office floors in an 80 storey Foster and Partners tower at the south gate of DIFC. 43,056 sq ft of gross floor area, 36,600 sq ft of it lettable, held across six suites with five tenants in place.</p>
+    <div class="credits">
+      <span class="chip author">Analysis by Nishant Vatnal</span>
+      <span class="chip">August 2026</span>
+      <span class="chip">Core plus office</span>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="cap">Floor stack</div>
+    <div class="floors" id="floors"></div>
+    <div class="legend">
+      <div><i style="background:var(--sand)"></i>Floors in this deal</div>
+      <div><i style="background:rgba(111,214,224,.4)"></i>Offices, floors 5 to 29</div>
+      <div><i style="background:rgba(255,255,255,.1)"></i>Homes above</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs glass" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" data-p="overview"><span class="no">01</span>Overview</button>
+  <button class="tab" role="tab" id="t-market" aria-controls="p-market" aria-selected="false" data-p="market"><span class="no">02</span>Market</button>
+  <button class="tab" role="tab" id="t-model" aria-controls="p-model" aria-selected="false" data-p="model"><span class="no">03</span>Model</button>
+  <button class="tab" role="tab" id="t-comps" aria-controls="p-comps" aria-selected="false" data-p="comps"><span class="no">04</span>Comparables</button>
+  <button class="tab" role="tab" id="t-verdict" aria-controls="p-verdict" aria-selected="false" data-p="verdict"><span class="no">05</span>Verdict</button>
+  <button class="tab" role="tab" id="t-data" aria-controls="p-data" aria-selected="false" data-p="data"><span class="no">06</span>Data used</button>
+  <button class="tab" role="tab" id="t-about" aria-controls="p-about" aria-selected="false" data-p="about"><span class="no">07</span>Analyst</button>
+</nav>
+
+<main>
+
+<!-- 01 OVERVIEW -->
+<section class="panel on" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+  <div class="head">
+    <p class="eyebrow"><b>01</b> &nbsp;/&nbsp; The deal at a glance</p>
+    <h2>What we pay, and what it earns</h2>
+    <p>The question is simple. If someone bought two office floors in DIFC today at the going rate, would the money work over ten years, and what would have to be true for it to work? The income is modelled lease by lease, not as one smooth line, because that is where the risk actually sits.</p>
+  </div>
+  <div class="stack-gap">
+    <div class="kpis">
+      <div class="kpi glass gold"><div class="k">Purchase price</div><div class="v">AED 215.3m</div><div class="n">AED 5,000 per sq ft of floor area. AED 5,882 per lettable sq ft</div></div>
+      <div class="kpi glass"><div class="k">All in cost</div><div class="v">AED 231.4m</div><div class="n">Adds 7.5% of costs, led by the 5% DIFC transfer fee</div></div>
+      <div class="kpi glass aqua"><div class="k">Passing rent</div><div class="v">AED 429</div><div class="n">Per lettable sq ft. Market rent is 440, so the space is let a little under</div></div>
+      <div class="kpi glass"><div class="k">Lease term left</div><div class="v">3.8 yrs</div><div class="n">Weighted average to the next expiry. 8% of the space is empty today</div></div>
+      <div class="kpi glass"><div class="k">Yield on cost</div><div class="v">5.86%</div><div class="n">On the price alone it is 6.29%. The loan costs 5.5%</div></div>
+      <div class="kpi glass gold"><div class="k">Target return</div><div class="v">12.7%</div><div class="n">Equity IRR over ten years. 10.1% before the loan</div></div>
+    </div>
+
+    <div class="glass flag">
+      <div class="lab">Read this before the rest</div>
+      <h3>The loan earns its keep by 36 basis points, and no more</h3>
+      <p>The building earns <b>5.86%</b> on everything put in. The loan costs <b>5.5%</b>. That spread is thin, and in the years when leases expire the letting costs eat straight through it. Borrowing here is not buying income, it is buying exposure to growth.</p>
+      <p>The model proves it both ways. At 5% rent growth the loan lifts the return from 10.1% to <b>12.7%</b>. Flatten growth to zero and widen the exit yield to 9% and the loan drags the return from 2.8% down to <b>0.2%</b>. Anyone underwriting this should know they are being paid in capital growth, not in yield.</p>
+    </div>
+
+    <div class="glass">
+      <div style="padding:22px 22px 0"><h3>How to read this page</h3>
+      <p class="note" style="margin-bottom:14px">Five tabs, in the order a buyer would work through the question.</p></div>
+      <div class="guide">
+        <div class="gstep"><div class="n">02</div><h4>Market</h4><p>What rents and yields have done for five years, so the price has a context rather than sitting on its own.</p></div>
+        <div class="gstep"><div class="n">03</div><h4>Model</h4><p>The rent roll, the expiry profile, ten years of cash and a grid showing the return under twenty five outcomes.</p></div>
+        <div class="gstep"><div class="n">04</div><h4>Comparables</h4><p>Rent evidence first, because in DIFC the rents are public and the sale prices are not.</p></div>
+        <div class="gstep"><div class="n">05</div><h4>Verdict</h4><p>The answer in plain words, including what has to go right and what would sink it.</p></div>
+        <div class="gstep"><div class="n">06</div><h4>Data used</h4><p>Every source, split into what is published and what I estimated, so nothing is taken on trust.</p></div>
+      </div>
+    </div>
+
+    <div class="card glass">
+      <h3>Three things about DIFC that change the maths</h3>
+      <p class="note" style="max-width:82ch"><b>The fee is 5%, not 4%.</b> DIFC sits outside the Dubai Land Department. Property here registers with the DIFC Registrar of Real Property under its own common law regime, and the transfer fee is 5% of the price rather than the 4% DLD fee that applies elsewhere in Dubai. That is why buying costs in this model are 7.5%.</p>
+      <p class="note" style="max-width:82ch"><b>There is no public price feed.</b> DLD transaction data does not cover DIFC, so the comparables tab is built on rents rather than sale prices.</p>
+      <p class="note" style="margin-bottom:0;max-width:82ch"><b>The owner's costs are small.</b> Most of the service charge is billed to the tenant and there is no annual property tax. Non recoverable cost here is AED 18 per lettable sq ft, plus the full service charge on any empty space.</p>
+    </div>
+
+    <div class="card glass">
+      <h3>An honest note on the asset</h3>
+      <p class="note" style="margin-bottom:0;max-width:82ch">Index Tower is real and the building facts are real. The purchase is not. Office space here is heavily subdivided and has been marketed under a single owner, so assembling two contiguous floors may not be possible in practice. Treat this as a worked example of a DIFC bulk office purchase that uses a real building for its scale and its rent tone. The floor plate is a gross figure, so lettable area is taken at 85% of it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 MARKET -->
+<section class="panel" id="p-market" role="tabpanel" aria-labelledby="t-market">
+  <div class="head">
+    <p class="eyebrow"><b>02</b> &nbsp;/&nbsp; Five years of market data</p>
+    <h2>Rents ran hard, then paused</h2>
+    <p>As rents rose, buyers accepted lower yields, so cap rates came down. Both charts matter, because this deal is bought on today's yield and sold on tomorrow's.</p>
+  </div>
+  <div class="grid2">
+    <div class="card glass">
+      <h3>Office rents, AED per sq ft a year</h3>
+      <p class="note">The 2026 points are reported. Earlier years are worked back from published growth rates, so treat them as estimates. Rents exclude the service charge, which the tenant pays separately.</p>
+      <div class="chart-box"><canvas id="rentChart"></canvas></div>
+    </div>
+    <div class="card glass">
+      <h3>Cap rates on Dubai commercial property</h3>
+      <p class="note">Estimated from published yield ranges. Brokers quote office gross yields of 7% to 10%, and prime DIFC trades tighter than the rest of the city.</p>
+      <div class="chart-box"><canvas id="capChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MODEL -->
+<section class="panel" id="p-model" role="tabpanel" aria-labelledby="t-model">
+  <div class="head">
+    <p class="eyebrow"><b>03</b> &nbsp;/&nbsp; Ten year model</p>
+    <h2>Six suites, five tenants, one expiry profile</h2>
+    <p>Rent does not rise smoothly here. Each lease holds its rent until it ends, then the space goes through a void, a rent free period and a letting fee before it comes back at market. That is why the income line has teeth in it.</p>
+  </div>
+  <div class="model">
+    <div class="card glass">
+      <div class="ctrl">
+        <div class="row"><label for="growth">Market rent growth</label><output id="growthOut">5.00%</output></div>
+        <input type="range" id="growth" min="0" max="10" step="0.25" value="5">
+      </div>
+      <div class="ctrl">
+        <div class="row"><label for="exit">Exit cap rate</label><output id="exitOut">6.50%</output></div>
+        <input type="range" id="exit" min="4.5" max="9" step="0.05" value="6.5">
+      </div>
+      <div class="ctrl">
+        <div class="row"><label for="refi">Refinance rate, year 6</label><output id="refiOut">5.50%</output></div>
+        <input type="range" id="refi" min="3.5" max="9" step="0.1" value="5.5">
+      </div>
+      <div class="assump">
+        <div class="a"><span>Gross floor area</span><b>43,056 sq ft</b></div>
+        <div class="a"><span>Lettable area</span><b>36,600 sq ft, 85%</b></div>
+        <div class="a"><span>Price</span><b>AED 5,000 psf gross</b></div>
+        <div class="a"><span>Buying costs</span><b>7.5%, incl 5% DIFC fee</b></div>
+        <div class="a"><span>Loan</span><b>50% at 5.5%, 25 yr profile</b></div>
+        <div class="a"><span>Equity in</span><b>AED 123.8m</b></div>
+        <div class="a"><span>Non recoverable cost</span><b>AED 18 psf, up 4% a year</b></div>
+        <div class="a"><span>Empty space charge</span><b>AED 32 psf</b></div>
+        <div class="a"><span>Void and rent free</span><b>3.8 months per expiry</b></div>
+        <div class="a"><span>Letting fee</span><b>5.1% of new rent</b></div>
+        <div class="a"><span>Fit out contribution</span><b>AED 17.5 psf re let</b></div>
+        <div class="a"><span>New lease length</span><b>3 years</b></div>
+        <div class="a"><span>Selling costs</span><b>2% of sale price</b></div>
+      </div>
+      <button class="btn full" id="reset">Reset to base case</button>
+      <button class="btn full gold" id="fBtn" aria-expanded="false" aria-controls="formulas">Show the formulas</button>
+    </div>
+
+    <div class="stack-gap">
+      <div class="results">
+        <div class="res glass hi"><div class="k">Equity IRR</div><div class="v" id="irrOut">...</div><div class="s">after the loan</div></div>
+        <div class="res glass"><div class="k">Unlevered IRR</div><div class="v" id="uirrOut">...</div><div class="s">if bought in cash</div></div>
+        <div class="res glass hi"><div class="k">Equity multiple</div><div class="v" id="emOut">...</div><div class="s">money back over money in</div></div>
+        <div class="res glass"><div class="k">Exit value</div><div class="v" id="exitValOut">...</div><div class="s">stabilised year 11</div></div>
+        <div class="res glass"><div class="k">Year 1 cash yield</div><div class="v" id="cocOut">...</div><div class="s">after loan payments</div></div>
+        <div class="res glass"><div class="k">Cover, year 1</div><div class="v" id="dscrOut">...</div><div class="s">income over loan payment</div></div>
+        <div class="res glass"><div class="k">Lowest cover</div><div class="v" id="mindscrOut">...</div><div class="s">worst expiry year</div></div>
+        <div class="res glass"><div class="k">Loan to value, yr 6</div><div class="v" id="ltvOut">...</div><div class="s">at the refinance</div></div>
+      </div>
+
+      <div class="glass flag" id="levFlag">
+        <div class="lab">What the loan is doing</div>
+        <p id="levText"></p>
+      </div>
+
+      <div class="card glass" id="formulas" hidden>
+        <h3>How each number is worked out</h3>
+        <p class="note">Nothing is hidden in a spreadsheet. These are the steps the page runs every time a slider moves.</p>
+        <div class="fgrid">
+          <div class="f"><div class="t">Rent while a lease runs</div>
+            <code>suite area × passing rent</code>
+            <p>The rent is fixed for the life of the lease. Market rent can run away above it or fall below it, and nothing happens until the lease ends.</p></div>
+          <div class="f"><div class="t">Rent in an expiry year</div>
+            <code>area × market rent × (1 − 0.317)</code>
+            <p>That 0.317 of a year is 3.8 months of lost income. It blends a 65% chance the tenant renews with no void and one month free, against a 35% chance they leave, six months empty and three months free.</p></div>
+          <div class="f"><div class="t">Cost of re letting</div>
+            <code>5.1% of the new rent
++ AED 17.5 psf of fit out</code>
+            <p>Agents, legal work and a contribution to the incoming tenant's fit out. Both are blended for the same renewal odds, and both sit below net income where they belong.</p></div>
+          <div class="f"><div class="t">Non recoverable cost</div>
+            <code>AED 18 psf × lettable area
++ AED 32 psf × empty area
++ 1% of rent for bad debt</code>
+            <p>Stated per sq ft rather than as a share of rent, because that is how the cost actually behaves. Most of the DIFC service charge is billed to tenants, so the owner only carries it on empty space.</p></div>
+          <div class="f"><div class="t">Yield on cost</div>
+            <code>net income ÷ all in cost</code>
+            <p>The honest version of the cap rate, because it counts the 7.5% of buying costs. Compare it against the loan rate to see whether borrowing is helping.</p></div>
+          <div class="f"><div class="t">Loan payment</div>
+            <code>balance × r ÷ (1 − (1+r)⁻ⁿ)</code>
+            <p>A level payment on a 25 year profile, fixed for five years, then the balance is refinanced over the remaining twenty at whatever rate the third slider says. Real UAE terms price over EIBOR, so this is a simplified stand in.</p></div>
+          <div class="f"><div class="t">Exit value</div>
+            <code>stabilised year 11 income
+÷ exit cap rate</code>
+            <p>Stabilised means valued at market rent on 96% occupancy, not on whatever happens to expire in year eleven. A buyer prices through a single lease event rather than paying for the dip.</p></div>
+          <div class="f"><div class="t">Internal rate of return</div>
+            <code>rate r where
+Σ cash flow ÷ (1+r)ⁿ = 0</code>
+            <p>The yearly return that makes ten years of cash plus the sale worth exactly what was put in on day one. Shown twice, on equity after the loan and on the full cost as if bought in cash.</p></div>
+        </div>
+      </div>
+
+      <div class="card glass">
+        <h3>The rent roll on day one</h3>
+        <p class="note">Five tenants and one empty suite. The mix of expiry dates is deliberate, because a block that all falls due in the same year is a different asset from this one.</p>
+        <div class="scroll"><table id="rrTable"></table></div>
+      </div>
+
+      <div class="card glass">
+        <h3>When the leases end</h3>
+        <p class="note">Square feet coming up for renewal each year, after leases roll on to new three year terms. Years five and eight are the pinch points, and that is where the cash dips.</p>
+        <div class="chart-box" style="height:210px"><canvas id="expChart"></canvas></div>
+      </div>
+
+      <div class="card glass">
+        <h3>Net income and cash after the loan</h3>
+        <p class="note">Bars are net operating income. The line is what reaches the investor after letting costs, the loan and the reserve. The dips are the expiry years.</p>
+        <div class="chart-box" style="height:250px"><canvas id="cfChart"></canvas></div>
+      </div>
+
+      <div class="card glass">
+        <h3>Equity IRR under twenty five outcomes</h3>
+        <p class="note">Rent growth down the side, exit yield across the top. The outlined cell is where the sliders sit now. This is the page a committee actually looks at.</p>
+        <div class="scroll"><table class="sens" id="sensTable"></table></div>
+      </div>
+
+      <div class="card glass">
+        <h3>Cash flow, years one to ten</h3>
+        <p class="note">All figures in AED. Scroll sideways on a narrow screen.</p>
+        <div class="scroll"><table id="cfTable"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COMPS -->
+<section class="panel" id="p-comps" role="tabpanel" aria-labelledby="t-comps">
+  <div class="head">
+    <p class="eyebrow"><b>04</b> &nbsp;/&nbsp; Comparable evidence</p>
+    <h2>Rents first, prices second</h2>
+    <p>There is no public record of bulk office sales in DIFC. Sales register with the DIFC Registrar rather than the Dubai Land Department, so the usual transaction feed does not reach this district. Rents are well evidenced. So the price is built from income, and the price per sq ft is the output rather than the input.</p>
+  </div>
+  <div class="stack-gap">
+    <div class="card glass">
+      <h3>Rent evidence</h3>
+      <p class="note">Note the pattern. Rent per sq ft falls as the block gets bigger, because small fitted suites pay for convenience. Whole floors let for less, which is what this deal is buying.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Space</th><th>Size</th><th>Rent per sq ft</th><th>Date</th><th style="text-align:left">Confidence</th></tr></thead>
+          <tbody>
+            <tr class="emph"><td class="lbl">Burj Daman, leased office block<small>Nearest match. Reported rent of AED 20m a year</small></td>
+              <td>45,000 sq ft</td><td>AED 444</td><td>2025</td><td style="text-align:left"><span class="tag rep">Reported</span></td></tr>
+            <tr><td class="lbl">DIFC prime asking rent<small>Best in class stock across the district</small></td>
+              <td>Prime</td><td>AED 537</td><td>2026</td><td style="text-align:left"><span class="tag rep">Reported</span></td></tr>
+            <tr><td class="lbl">Emirates Financial Towers<small>Fitted suites, AED 150k to 850k a year</small></td>
+              <td>355 to 3,929</td><td>AED 216 to 423</td><td>2026</td><td style="text-align:left"><span class="tag est">Worked from listed rents</span></td></tr>
+            <tr><td class="lbl">Central Park Towers<small>Fitted suites up to full floors, AED 232k to 3.4m a year</small></td>
+              <td>1,013 to 28,277</td><td>AED 120 to 229</td><td>2026</td><td style="text-align:left"><span class="tag est">Worked from listed rents</span></td></tr>
+            <tr><td class="lbl">Dubai citywide average<small>All grades, all districts</small></td>
+              <td>Market</td><td>AED 238</td><td>Q2 2026</td><td style="text-align:left"><span class="tag rep">Reported</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin:20px 0 0">Market rent in this model is AED 440 per lettable sq ft and the rent actually passing is AED 429. Both sit just under Burj Daman at 444, the only large tenanted block with a public figure, and well under the DIFC prime headline of 537. That is deliberate. A 2011 building with short leases should not be underwritten at prime tone.</p>
+    </div>
+
+    <div class="card glass">
+      <h3>Price evidence, and why there is so little of it</h3>
+      <p class="note">One real price point, and it is a small fitted unit, so it prices at the top of the range. Nothing in DIFC has publicly traded as a whole floor block, so a price per sq ft taken from unit listings would flatter this deal rather than test it.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Property</th><th>Size</th><th>Date</th><th>Price</th><th>Per sq ft</th><th style="text-align:left">Confidence</th></tr></thead>
+          <tbody>
+            <tr><td class="lbl">Emirates Financial Towers, South Tower<small>Fitted unit, tenanted at the time of listing</small></td>
+              <td>1,824 sq ft</td><td>Aug 2025</td><td>AED 12.77m</td><td style="color:#fff">AED 7,000</td>
+              <td style="text-align:left"><span class="tag rep">Listed price</span></td></tr>
+            <tr><td class="lbl">Burj Daman office block<small>Bought by Indialand Group, price never published</small></td>
+              <td>45,000 sq ft</td><td>2025</td><td>Not disclosed</td><td style="color:var(--sand)">unknown</td>
+              <td style="text-align:left"><span class="tag est">Deal real, price private</span></td></tr>
+            <tr><td class="lbl">DIFC bulk office sales<small>No public record exists</small></td>
+              <td>Whole floors</td><td>2021 to 2026</td><td>No public data</td><td style="color:var(--faint)">not available</td>
+              <td style="text-align:left"><span class="tag warn">Registered outside DLD</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card glass">
+      <h3>So the price comes from the income</h3>
+      <p class="note">Year one net income of AED 13.55m, divided by the yield a buyer would want. The price of AED 215.3m sits at a 6.29% yield on price, which is about 30 basis points wide of where prime DIFC stock trades. That gap is the discount for a 2011 building, short leases and 8% empty space.</p>
+      <div class="valbox">
+        <div class="vcell"><div class="k">At a 5.5% yield</div><div class="v">AED 246.4m</div><div class="s">AED 5,723 per sq ft. Only if the market stays this tight.</div></div>
+        <div class="vcell mid"><div class="k">At a 6.0% yield</div><div class="v">AED 225.9m</div><div class="s">AED 5,246 per sq ft. Prime DIFC tone.</div></div>
+        <div class="vcell"><div class="k">At 6.29%, the price paid</div><div class="v">AED 215.3m</div><div class="s">AED 5,000 per sq ft. Where this deal is struck.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 VERDICT -->
+<section class="panel" id="p-verdict" role="tabpanel" aria-labelledby="t-verdict">
+  <div class="head">
+    <p class="eyebrow"><b>05</b> &nbsp;/&nbsp; The view</p>
+    <h2>Is this a good buy?</h2>
+  </div>
+  <div class="prose glass">
+    <p class="pull">A fair buy for a patient owner with cash to spare in years five and eight.</p>
+    <p>The rent passing is AED 429 per lettable sq ft against a market rent of 440, so the space is let slightly under where it should be and 8% of it is empty. That is a mild positive. There is a little room to grow before the market has to do anything at all.</p>
+    <p>The weakness is the spread. On the all in cost the building earns 5.86% and the loan costs 5.5%. Thirty six basis points is not a margin, it is a rounding error, and in the years when leases expire the letting costs swallow it whole. Anyone underwriting this is buying growth, not yield. That should be said out loud rather than buried in a footnote.</p>
+    <p>The reason to accept it is scarcity. Grade A vacancy across the city is around 5% and the DIFC core is close to fully let. New towers here are let before they are finished. Almost every lease signed in early 2026 was for space under 3,000 sq ft, because bigger floors are gone. Two floors with five tenants in place is a rare thing to buy.</p>
+    <h3>The shape of the risk</h3>
+    <p>Look at the expiry profile before the return. Nearly 19,400 sq ft, more than half the lettable area, comes up in year five, and the same block returns in year eight. Cash collected falls to 79% of full market rent in both of those years and interest cover drops with it. The building still pays its way, but an owner needs the stomach and the working capital to sit through two heavy letting cycles. That is the real risk here, more than the exit yield.</p>
+    <h3>What has to go right</h3>
+    <p>Rent needs to keep rising near 5% a year and the asset needs to sell at a yield close to where it bought. Rents paused in the second quarter of 2026 for the first time since 2021, and roughly 1.9m sq ft of new office space lands this year with more behind it. Flatten growth and widen the exit and the loan turns from a helper into a weight. The grid on the model tab shows exactly where that line is.</p>
+    <h3>What I would check next</h3>
+    <p>The actual lease documents, tenant credit, and how much of the service charge each lease really passes on, because the AED 18 per sq ft assumption is the single number I would most like to replace with a fact. On the legal side, title sits with the DIFC Registrar rather than the Dubai Land Department, so the 5% fee, the sale timetable and the mortgage registration follow DIFC rules. The 5% VAT on commercial sales is recoverable for a registered buyer, and if the asset transfers with its tenants in place it may qualify as a going concern, which would remove it. Both need a tax adviser.</p>
+  </div>
+</section>
+
+<!-- 06 DATA USED -->
+<section class="panel" id="p-data" role="tabpanel" aria-labelledby="t-data">
+  <div class="head">
+    <p class="eyebrow"><b>06</b> &nbsp;/&nbsp; Sources and confidence</p>
+    <h2>Every number, and where it came from</h2>
+    <p>Reported means the figure is published as shown. Estimated means I built it, and it can be argued with. Nothing on this page should be taken on trust.</p>
+  </div>
+  <div class="sources">
+    <div class="src glass"><div class="top"><span class="name">Savills</span><span class="tag rep">Reported</span></div>
+      <p>Q2 2026. Dubai office rents held at AED 238 per sq ft, the first quarter without growth since the first half of 2021, still up 14% on the year. Around 1.9m sq ft of new supply due in 2026.</p></div>
+    <div class="src glass"><div class="top"><span class="name">CBRE</span><span class="tag rep">Reported</span></div>
+      <p>Q2 2026. Dubai office rents up 13% year on year, with demand concentrated in DIFC, TECOM and DMCC.</p></div>
+    <div class="src glass"><div class="top"><span class="name">Market brief, May 2026</span><span class="tag rep">Reported</span></div>
+      <p>Grade A vacancy near 5% citywide, DIFC prime rents at AED 537 per sq ft, DIFC Square fully let before handover, and 97% of first quarter deals under 3,000 sq ft.</p></div>
+    <div class="src glass"><div class="top"><span class="name">DIFC transfer fee</span><span class="tag rep">Reported</span></div>
+      <p>DIFC transfers carry a 5% fee paid to the DIFC Registrar of Real Property, against 4% under the Dubai Land Department elsewhere. DIFC also runs its own common law regime and its own sale timetable.</p></div>
+    <div class="src glass"><div class="top"><span class="name">Cushman and Wakefield</span><span class="tag rep">Reported</span></div>
+      <p>Index Tower facts. 80 storeys, delivered 2011, offices on floors 5 to 29, typical floor plate 21,528 sq ft gross.</p></div>
+    <div class="src glass"><div class="top"><span class="name">Bayut and Property Finder</span><span class="tag rep">Reported</span></div>
+      <p>Listed rents, asking prices and unit sizes for DIFC offices, gathered in August 2026. These are asking figures, not closed deals.</p></div>
+    <div class="src glass"><div class="top"><span class="name">Gulf News</span><span class="tag rep">Reported</span></div>
+      <p>The Burj Daman office purchase and its AED 20m of annual rent, about AED 444 per sq ft. The price paid was never published.</p></div>
+    <div class="src glass"><div class="top"><span class="name">Service charge range</span><span class="tag rep">Reported</span></div>
+      <p>DIFC service charges are quoted at roughly AED 25 to 40 per sq ft a year. The empty space charge of AED 32 sits in the middle of that.</p></div>
+    <div class="src glass"><div class="top"><span class="name">Rent history, 2021 to 2025</span><span class="tag est">Estimated</span></div>
+      <p>Worked back from published growth rates. The shape of the curve is right, each individual year carries error.</p></div>
+    <div class="src glass"><div class="top"><span class="name">Cap rate history</span><span class="tag est">Estimated</span></div>
+      <p>Built from published gross yield ranges of 7% to 10% for Dubai offices, with prime DIFC set tighter than the average.</p></div>
+    <div class="src glass"><div class="top"><span class="name">The rent roll</span><span class="tag est">Estimated</span></div>
+      <p>Six suites, five tenants, expiries spread across years two to six and a weighted lease length of 3.8 years. Built to reflect how DIFC space is actually let, on short terms in modest lot sizes. No real tenant is named because no rent roll is public.</p></div>
+    <div class="src glass"><div class="top"><span class="name">Letting assumptions</span><span class="tag est">Estimated</span></div>
+      <p>A 65% renewal rate, six months empty and three months free where a tenant leaves, one month free on renewal, and a fit out contribution of AED 50 per sq ft on space that turns over. These drive the dips in years five and eight, so they matter more than they look.</p></div>
+    <div class="src glass"><div class="top"><span class="name">Loan terms</span><span class="tag est">Estimated</span></div>
+      <p>50% of price at 5.5% on a 25 year profile, fixed for five years, then refinanced. Real UAE commercial lending prices over EIBOR on three to five year terms, so the third slider exists to stress exactly that.</p></div>
+    <div class="src glass"><div class="top"><span class="name">The whole model</span><span class="tag est">Estimated</span></div>
+      <p>Purchase price, costs, occupancy and every cash flow figure are mine. Index Tower is not on the market at this price and this assembly of floors may not be possible. It is a worked example built on the data above.</p></div>
+  </div>
+</section>
+
+<!-- 07 ANALYST -->
+<section class="panel" id="p-about" role="tabpanel" aria-labelledby="t-about">
+  <div class="head">
+    <p class="eyebrow"><b>07</b> &nbsp;/&nbsp; About the analyst</p>
+    <h2>Who put this together</h2>
+  </div>
+  <div class="about glass">
+    <div>
+      <img class="shot" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAIIAggDASIAAhEBAxEB/8QAHQAAAgIDAQEBAAAAAAAAAAAAAQIABAMFBgcICf/EAEkQAAEDAgQDBQUGBQIFAgQHAAEAAhEDBAUSITEGQVEHEyJhcTKBkaHwCBRCscHRFSNSYuFy8SQzgqKyQ8IWJURTFzQ1NoOS4v/EABoBAQADAQEBAAAAAAAAAAAAAAABAgMEBQb/xAAoEQEBAAICAgICAgEFAQAAAAAAAQIRAyESMQRBIlETMgUUM0JhcSP/2gAMAwEAAhEDEQA/APWEQFAEYQSEVBqiAggCKiICCQiAiFAJQREBEBFAEVAEwEIAAjEIqBpQRSE0QogEIohspg1AgEpspTQjCBcoUATKIBCKMKQgEKQjCkIAiiAjlKBVE2VTL5oERTZVMqBVITZVMqBFE+VTKgRGE2UqZSgRRMWwhCAQpCMKIAhEpkECloSlpWSFIQYoUWQhAt6IMZCEJyIQQKhCeEpCBSEEyhEoEIlAhNCiBECE5EpUCoQnhKQgUhBMgQgUhAhMdEECqIkKICBCMKAJgEEURRAQQBFREBBAEYRUAlBIRARhSEERAKICKCAQoiBKICABspgAijCAQjCiiCKIwUQ0oAoAmARQLlRyplEAgKIqIJCkIqIBCkIwVIPRAIUhHKeiOUoFhSE2UqZSgWFITZSpCBYUhGFIKBVEdVEAyhDKmUhAhaUITqQgRBOWoFqBUCmhAoFQgFNCmVAkIJ0CJQIQhCYhRAiBCchBAiBCciUsIFIQToEIEISp0CECkJYhMoUCFREhRA0IwoBKYIAAipCYBAAEQEQEwEIAAiomAQABGEYRDUAAlMAiiEARAUhGEEURDZTgIEATBsIowgCKnuRA5IBCKOUqZUCogJsohEAIFDUcqZRAMoUhGFICAQijCkIAojEqQgWEU0KQgVRGFIQKpCaEICAZQhlTwhCBMqBCeFIQY1IWTKEC3ogSEE5EJYQAhAtTQpCDGQgsqUt6IMZEoQnIhCECoEJ4QIhBjIhAiVk3SkIEIQToEIEIQTIESgUhKnhAhAhCEJiECJQKQoiogYBEBQBFBEQJUAlMggCICgCZBIUUAlMAggCMIwjCAAIwiiGoABKYNCICMIJCkIqQgkBEBENRCABqMDkiogEKQiiAUAhSE2VGAgWCplKdRAoajARhGECwEYRj1UhAqiaEYQKomhQhAqEJoUhAsKQmyqQgWEMqaFECQpCdCECwhCaFCECKQmQhAuVAhPCBCBCEITkJYQKgWplEGMhBZCEpCBCEEyhCBMqWE5QIlAhEoRCYiFIQIRKUiE5EIIEIlKU5EIQgQhREhRAyICgCYIIiAoAmQREBQCUUBRAUARQQIjVECUw0QANhFRMgCKgEpohAA1MAoogiKkSmDeqAI5UVIQSEVAEQgEIwjyUhAFEYHVEBAIRhFYq9zSt2l1R7WgCTJ2CDJCDnNY0uc4NaNyTAC884n7Z8IwIuZbsfeVGkNIpCQD67e5eX8Qds2NY82tTpuZbW5J/lF2V0dDHJUucXmFr6Idi+HMq906+txUicpeJhZaN9aXH/ACrmjU5eF4K+OrviSndSRRZb1G6ioycx95OyWj2gY/ZV6dpUv7ptMEBmd0Hy1UeVT4Psp9xRpuyvq02neHOATtc17czXNc3qDIXxlf8AEWJYg9tXEcSv6tIt8NQVCQD6Ea+mimGcYcRYVeFuE4vXp1HwHU3VPDVbsPCfyU+R4Ps6FIXzzwN26YhauZSxWoLmiHBtRlR8up+bXbkeWq96wjF7LG7UXNjXZVZzgglvqpmW1bjpchSPJGCorKlhSEVEAhAhNCBCBSEE0IwCgSAhCchBAvuQITFCECQVITIIFIQhOlIQIQgnISwgUtSrIUCJQYyAlhOUECwlIhZISlAh1SkQnIhKUClKQnOiCBFESIUQMiFAEyCIgKNEpoQBMAoB5IoJCYCVA1MggEIgSooB5IImDUQ1MgEQooiBKCIhqIamQCIRRhRAAijCICAAEoxCKkIApCZRAIRhBzmsEucGjqSvN+0jtWtOHWVsOw6qyrd5YfUa7Sn5DzVbdJk27DGuLcHwFr/vt/QovaNWufqPVeT8a9q1piNJ9nh9w9tAgl1SiS11R20BxjTqvHr7H72/ujcXFVzyTmzF0kz1KStd0K9KGHMWAQDy6rLLK1tjhIzX1464vO8dcVQ9gMeL8Xr0Wmuv4pdVy91VhD9ZzjX1RuroNcO8adNQZglap1/WZcEucBRcZa7kPL3KcZVrY3Fnh1a5c8XT6bWN1IbqY/co1bOnUrDvml1I6NYX5oER7kmG3U1DUeZaQeY1RuWmvWphpyOJ/RW1UdLQs6b2uebkAgAmNTAHn7lTr2lCoCaVTxE6NOhdz9xUc9zLk921xykAOmc0jU/JPeWncubUJDWlky53sumTHWAQYUzGotjH3l8yue+c2k06gEgly6PAONce4de19ldvoluhdTcBOmzhsQubrB1zbMa+rGYaNd+IdRO36qhTuLuzr91WpurMiCHbHy8laY7UtfTfZ726W+LVKeHcSPoW1d3hp3Y8LKh/uGzSvXWua9oc0gtIkEGQV8IUXUA5zTQq0w7YOOy9z7G+1gYZTocP4zcF1oPDRr1Ac1GdgfL8lNmlfb31SAo1zXsD2EOa4AggyCFEVAtS7JyhCBVITQplQIQhCdBAhagnQhAsSgRCeECgTdAhNCCBd0CE8IQgxkJSshCUhAhgpSE8eSEIEQITkJUCkJSE/uQhBj8lITEQggQ6qIlRAQmAkoASsgEIIjCARQRM0IgSmQBGFIRAQQAkpgEQIRQQBGFEQEAA6poRRAQABGEfcjCBYTAKQmAQCFITKIApCKiCQlrVW0KbqjzDWiSsgatXiGPYRbVX2N5d0adVzSe6eYLh5dVFo8v7X+0F1rQp2djXr0TVZma9h8LxOokL5/xW/qXAe+rUc5zjJJMyt12l49Qu+JrtttFO3ovLKLGvzN8z71xFW9zujafksZLa3k1GU30sdSLoEakclgssTLqvdOMMdoDOsqpSJNw8ujaB8VRqtdSe5zZAzfBbzCK3J07rskGm9jag2ifrVY6jWOoO7mqWv/pPMfutXb3ra7AKhy1QIDo0cPMLKaXeN8Lywzu0ypxmkW7ZbG6Pe5CYkEA9SrD71zn0w4w8eHU7R/haivSrUKmYyXCCHDmqtzcPqODgdR1C0mlLa3FLFKlrctY7QEHMCNiRCN5jDrijlDiKglw6zssVrUpXlv3Nw1roHheNXU/fzb+SqMt20r1hrvFSlJMt5kcj0VpEbbHD6l26k18NDidC7UkLaPuKgYwVqTH0ttNC0xy5wtE2+gT3lNry3wjXK3Xy6K1h982o8035KrHbtaCCPMKZJUbq42mKmUU67Rn9gVTIJ6SnsMSrit3bmCjXoHwwenJVy1j21bdhyOILmOjQkbgjksd2O7FviFNwL2QKhBnMB/hLjPRMn1B2E8fjFbBuAX9cC4og9wHnUjfKOvkvXi3oviLCsWrYPeUr6zqmm9jszXt/CZkFfUfZb2mUOOsPNG5dTp4pbgGoxugqt/raPzC5taulr+3coJ1MoUoIomIIQKAFAhFRAsIJ0C1AhCCcpSECwgmUiUCEIFOlIQKUpCdCEGOEIWQiUhQKQlITkIQgRAhMRCCBSEhELIUp1QYyJURIhRA4EBFRFBEzWygBKcDRAYhQBQBMEEATAIAJggikEowiBCAgQipEohBAEwHkgAmCCQQoApHNEIIE0IQigmqikI7IIG+aIEIapgOqgQFfN3bpidK4xc3dpZXtpVaQypVqDLJA0IG4X0iTGq+cPtJX9BuL27WS+oG/zMuwjl5lVzi+Ht4PilUgFxeXOJnNvJVRtM1qDKm8gtMcyst4KNZveUnHLOreip21WpbPdTDx3b9wfzVsJqL01KoHHIdcwIB8+iQE1Hsa85Xg5TPNZCWFxcPC6Zg9fJQPY8tLmhzjpERKvtXxKbR9F0jQ/mrVu4scZBD41bE/Dqs7Q5jA6oWtB2HNbvCOGLvEKPeinlnVsjVZZcknttjxXL01tnkcQXNFQE6gthZ73DqDsxbQDByJh3zXSWfDL6IDYy1XaRGjk7+H6lux3fUqjhHtATKmc2JeCxxYsW0HNPctceRBg+4hazEHur3BfTpBg5kOmfVdvcYXRJDGEukxlDOfotlbdnNa4ti6tb91SmXZvaP7LS80kZzgtrykOy1DIkRt5LY4Y7JXonbxS2p0d0PkV0PEvCL7SjUvadPLTDg2B02WhtMPrU8zm5pBjafcQpx5ZVcuG41fqV6YuXuc0+FucDaJG4+awW1wyqxtKscgcPEecGfmN0v8OvLyrULKb4c3LEHTr7lgq2lSi3O4OHi8JG+nRaecqlwq/h92Wk2dd07skajMNl0HA/Ft9w1j9nfUHDvLerqWujO2fE0j0XFXVXLVFQGQ8gnSCHBbKjVa5z63iBcAcwKy5InF9+YXiFDFcPt761eH0bimKjSDyIlWV479nXjWniuD1uG6heatkDWok86RiR7ifmvYlSVFiIHXdFBSgC3ohBToFAqiJCVBCJSkQmUQJCEJoQQKUE0IQgUhLCciECJQJCUiU5SlAiCciUqAESkIKchAiUGMpYTnRBArhKiJUQEIgSgnaOaCAQmAlRMgCYBABMAgIRUARAQQBFSEwCCAIgKBMgiKgCMIAjCiYNQABFFSJQDcowpCkFAQoiGwjCDX45eXGHYReXdpbPurijRc+lRbu9wGg+K+H+JMav8AE8auLrEH1Ktw5xFXOdc06+gnkvuXGDkwi9qSW5Leo6RuIaV8D4u91a7rAktdUqOJJMyqZe2mDX1rfvHOfbPaTzY7dVH0HNPjBHlupdCswNqiQ0jQ81e4dsLrGb5lIOeWDeSp3qbq0nllotpZ1Lh7WtpZujui63A+z84o7vKrXlkQGjQk+vIL0DhzgS0taLHPohx3l2srsrPD6Vs0BrAAOi87m+ZfWL0+L4k/5OHwLslw+k9lSvmrVGgGXGQD5L0DDOEaNqwBlMAR0W2w+g2NGLoLaiCB4VxZc+WV7dUwxxnTjrzg+nWBe1mV3OOa0l3wliMxRbSLP7jqffC9XFu0iCJR+6sIjItMeTJnZjXih4ZrYHVGJVQbm6pOzNZHhYP7RzPmrVvxFSxl7rajScy4Jh1JzcuTz1Xqt1hFGuCHUwudxTgK2vZPdg+fMe9bY8u+slbhPp5nx9QsGYda4RRqMrXNWqH1MhnKBqZWPBODKdZtSmaYYXtBOmuaZ/ILt7bs5t8Nq/eKNoKjyZioZ+a3+GYKaL8zqIY+ZIB0GkQurHLphlj240cF0Da1aVCi1j9W58uwPP1hed8e8HNsaQbQZDGtJgbr6JZZMZWBDfb0I90riu0PCKVSwqPDHEgSA0bK+GXbPPGafKdetUplzMxEGIIWwLqbLWi2mTtEnmjiWHxdVKbGk1JJzTsslShUs7a2Y45mznc0CN9l3ZetvP1qvUvs/cQV8I4pa9ti6s+4omi7INh1Plovq6xdXq0hVrsyFw0Z/T6r5b+ztS++8V0WMHd1GNLjruzmflHvX1fGyxiMilsoQm1UUoLKCYt6IEQgCBCKiBIhRPE7pSEAQIRUhQEUTESgVIQhKnKUhApQTQgRzQKlcE5SoEQTEc0qBXCUqdK4IFIUUUQMBKZQCEQJQEaIxKkJgEEATBABNCCAIqQjCCABMAgmAQEBFSIRhBAFIUTAIIAOaZABFAFEQJRAhAA3qmCgRhQIoopllSNZxT/+18Y1j/ga+v8A/GV8GYiHMq0KuWTGvrAX35i9JtbCr2k8S19vUafQsK+CsSio8tJjK+AQOSzy9tcPSpUptNhOSC0kx6rteynDG1nvqmnqHRqFzTbJz2MpF1OmXs3eYEdV3XZ/i1lgdNtmLe7va7z/APS05n0BIJ9Vz81tx1HVwWTLdep0KWUAAclsLagw+KoQAOq5+64juMNb/NwXI47Nub5jXD/pY0/mucxHiu8q5nC0tWk9Lqsf2XDj8Pkz+ndl8nHF67Z1bZoAzAnoFvrRlJ7QWxEL5tGJcTVK4qWtzSoN3DTVfHxK2tl2kcZ8Okferene0BuWHN8xr8lr/oM8e2X+rxr6Lp27YlEW09F5jw1244Hi1PJdVvuNZglza5gecHZdFT7U+FQGPfjtk1rzDXd4CD71T+Oy60t5zW9usdaBKaVNjdYlcbxb2q4dgdtRqUHC5dc0xUoObOWo07Fp/EDB2XmmNdpPGmLgGzp0rKk4+Fxac3wW/H8XLO9RllzyPdqzrbbM2VUrMYGk0yHDyXzddYxxdcOBu+Ibxjo/9EZSEKVfiF8zxVjbZ6VNF34/AzkYf6mPfWXUXBnQN28yquPWrMRsHtDfEWnTqvHsFuOI33ptX8bX9s8+wa9JtRp+KvY7xN2lcIUHXdSrhmN4c3U1m28Fo6uAII9dQqZfHzw9p/mxrzziLCDSx6tQLMricpBEbn9lz2Ps7u5NEat5GPKF3eI1uJOM6NnxHV4cFnZ16zbVl6x8Uqjy7KAAdd5Ehcfikups7wA1muyOPmCQuiXeOnJlre47vsAqGh2h4cGOOYio0gbEZdl9dwvmP7MfDb7zim8xd7Jo2FItzHlUfsPgCV9PLORSlAQjomhBSguykApkIQIWwgskIEIFQRIhBApagnQIQKoQiggQhLCyJSECEQomSkIFOiWE5SwgUhIRCyQgRKDGUDqmhAiEGMiFEzhKiAp9krQmCAgJgEAmCAogIBMgiKIEIwggHNMgIRaNFAKiiIUggIwpCKCKASomCCAIqKIIiBKgEooJCKARQBzBVaabtnjKfQ6L4N4rtvuON3trSaZo3NWk1vMw8gBfee2q+Tu2HAbXCe2Kgx7Wtt8Qu6F55BrnDP8ANpWebTjYbm9xfg7GcZwzBbPD7qi7C7ajci5oCrHd0xnyg89XE+i6vgfBLfAOHaV0KbfvdxT7+q+IJnVrfQCNFwvDOOVuIeJeIsYoUu9pA1KmVx0LS4nL72ghe32thw/ecNWdxZ4jd1O9tqbqTe5DWjwiAdZWeP5dOrCTHuuDqYN9+uDXvK5Ln7gcvJXbW0wem5tGnbOuqg5Uxp8ShiNnSbULa1ZwZuYn8uaSzw7EMSsbq6sKn3ahbscWNH/NrEdByG66ccL6lWyyn6bDELRoof8A6V3YjfOFzVVtAOLHU8hPIiFVrXb3CXXFcjLv3h1cVdusPqU7S3L60uqMBc2o4AtK0yw8PdRj+XqOG45wq1y0qzA1gqk06hjfzPmq+Adm+JYpgNS9oXBcxrHEZae+nKT0V3jAPfcWFg3M99So0ho3cS4ABfRPA/DNvhfDVrYEBxZTAe7+o815vyOa42TFrx8Mu7k8o4XxCh2h8Wtq3VmLWngWE2tlSt8wc0FsguGmgPTkurxl+H4e0AW2d0+Bg3lcVQsrjgDtodhlTK22xKk2jTeBAqtd4mE+cgg+i7PGMNfUxENfX7uoXBpOUnuwu/DK3GVz4YSWyKdCo53jfa2NGTI7zc/FbZlrkoG4q4fbV6fN1MCQuE4vwZ2F4xWpCo+tRLWvouc+e8Ebz1mVuuCOHcTxCwrXllfVrJ9C1pA1HH+TUr/iaQdCPRds4b4+W0WyXWl2pw9h+L1++o08rmnUTBHqrlGyqYcH2dXM+hUaQA/XSNR5hTh6rXrVXC5tzb3NN0Py6scerTzC7D7lTvqbWlozAiDC5uTK+qtMZ7j574W4Yvje41Vo4vdU6eBXPeWNp3h7urVa4ujKdB4QduZWh4xw9lpidwyhPcmr31IHm2p42/8Al8l6aOEMQuOHcQxjDi77xVxK8rtaPxMbULW/+K8yx3FKeJiwrua4vFvkcwCD3jHFsfMLHHLdsY54akr6I+zFhrbbgC4vC3+bd3z8z41cGgAfqvXoXMdmWAHhrgPBsNqNyVmW4fWHR7/EfzXTwjAFEZQIQAhBFRAIQhE6IIAdQlhMoRogVBGFECkJU5SlAISkJlCJQIQlTpTogVAhMUECIJiIKUhApCUjROUqBFESogZEIDVMEBCIURAQFEKJgIQEIoBEBAQIRURCCQiFAigKkKAIwgm6ICgUQEIgIgQogigUhFQIEYUARQcpx5xZV4Zo2VOi0B95ULBVIkMiOXvXiHbRa4jxa3CMWtLNtTFMOc6m8sIDa1M6j0IM/Fe09qWG0r7hh1VzZqW9Zj2HpJgrizQ7jKS3MzQFcPPyZY59PT+NxYZ8fft552H4BTp8N4q97fEboUnz5MEj5ldHwe+ozD7rBKtR33jC7l9GJ1NMnMw+kE/BXOz+1GH2WPW4bA/itUt9C1pH5rDiOHXlhjwx7DKJuHOYKV5aB2U16Y2LT/WOXVU4+b8+2l49Tr6dPZ4Y59sw1WNqGNSRKpYvbttrWpUpsZTe2PE0ea7LhTirgTF7GjTq4m2yvg0CrbXjjQqMd6O/RWMctuHPud3WpYjaHJTaaf8AxDCCSfXXRd27JvbnxzlutPH3dw14dSs6LqpM5m0ZM+qxXzrhtMf8OO8cdJEldDf8QcO2Phq4pZ5uTKbs7j7myVx3EeK3+N29S3wm2rYfZuBbUxG6ZkcW8xSpnxEnqYXPnz7d0xmump4QszxZ2hm8jvLTCGgF49l1YyAB6CT8F9HYPTc2g1rRoAvKuyzh2jgmEtZRpFjalQ1CT7TidNTzMBeyYdS7uk3Rcdy/k5OvS3j4YavuvJvtE8O3FbB8M4msKZN7hVwNWtk5CZHwcB//AGKzYJxBa8cYRb4vh9YNNRo7xv4qVSPE1w6g/Jen8RWVDEMLrWlcDJWaQZ5HkfjC8uHB97g1zXxThOra2ta5cHX2F3LSLa4qDTO1w1pv13GhnZenM9dVxY49+UXHWNy5rad1bUrmmDMlgdr11VinbtuWsoNpgMb+ACGj0GwVQcXXNiwtxjhjGbOpzfbUxdUvc5hn4hC07QcAZVJdUvWmdn2FYH/xWs5pPta47dHZYMyk0Qxrc3QJsTuqWAYVdXzzLbek54A3c78IHmXQPeqTePcNrU2MsbPFr+pDoZQsKm/KS4AD4pKOG4txFdW9zjNuyxsbeoK1KwDw99R49l1Vw003DRz3KjPkljPxrbcJ4S7DuGbCxqgGpSoNFSf6zq7/ALiV4V2d8DWePdpV/UxKrSt8Kwm6r3NU1XhjXuNQZGCfMEnyC+j6OUNXnHC3DllWsW3dSi19S6uq9XUawajoPyXPjnrsy4/Lp6DS7QMHqVzSoCvWpNMGu1kUx6E7hdJRrU7iiyrSeH03gOa4bEFeYcU4WDa2thaU8r69UMGVel4faMsbC3tGaNo020x5wFrhlb7c/PxY4SaZiEESFFo50QRQlAED5IkIIAojCCAJSITKRKBCgmIhBAsIJkECuSlPolIhAiBTlKUClKnSlAqUhMQgUCnZRRRAQEwQATckETIBMgLQmQARQFMBogBqigiZBMAgkIgKBMAgiiiiCDXkmAhEBFAEUFAgKIGigCMIIooooFHHLOnfYTd0KjfC6kT7xr+i8gvuJKVrSrNbSD365WnYr217BUpvYYh7S0+8QvDMQwVtDEalK4aWllQtMrh+X1q16f8Aj7veLDwReVbvDL64q0xTqVbx5cBt7LR+i6GmxvNJb2VKzt30qDWtpghwI5yN0GVOXVcOXfbtnuw1ejb3TMl1QoV2dK1MPA+IWrr4NglPVuE4fPlbs/ZbqnRbUEEbq0ywpR7IhVudjTHGOSNOlb6Wlgyl/ophg+QWq+7PxHEWsvHZaDZc4DmByXcYhQYxuVgElaW9w1vcucwhtTeTsqeW61moXhzjfBcQxB2F2V1R+8Wpg0Jg5eo6+5en4ZiIrvpg6tET6L55u+GsAo3zL42vcX7HBwr0qh0d1XqfBd677o6vd3EBo0PUr0ODjx3NOXlu5du5xnFMKq3rLC4u6FGrW0pUnPAe/wAwN1rbjCW03OYHmW7EcxylaCnwPwlXxt/EVKwFTFC7Ma5qOLp9CYXU0A+oJd0gBdXLNuTj6ntqzYnZzvgs1vZhjtJPvVwsAftsrlvSB1AWGM3W2WWoxU7UFoJk+pTVGNa32VYIgLBcOhsc1rphvtSuKxo0arwNWsLhHUBcfwhj9ChhLLK4tDQrW00yXb6HUldPd1Yp1GdAuN4mdRoXxZbgG4rOLnAJOl8J5V2uBUmYtitO4IzNt2l7fXYLr4hc3wFZVLbDH1aw8byGg+Q3XTGCujCdPP58t5liUCE0KKWJFCESEFICCYiUNkAQIRJlBApQ9yJQQTdKiUEEQRQKBUCExQQIUExEFAoEcNUN05EpUCIEJiNUCgQqIkKIIAmhAJgJQEBM0IJgNEBCKARG6Bhop+SiIQQCU+yAlFAQigiEBRaEAE/uQRSVDuggm6YaKAQEYQRRRGFACYBQaIqRFxvHPD7ajTidNhLRHftbuBtmH6rsgsV5H3O4zNzju3eEjfRZcuEzxsrXh5LhluPK6NKmxtVjKneMMFp9yol5p1IWwqtZRq5GADM0Ej3rWXZyHTroV5Vx6evjldtjQrhsElXReMaySRoueZX2RddOc+Do0LHTeVdvcSps8btTyC0V3d1sQa5tOcswI5rUcS4i+gTWquDKTT4p5BaEccC9qNtcOLhTJDZaJc8nYafktceGqzPydGzh+nWq5rm4p03TOVztfkt7YWdzSDKVEt7lh1d3g0C5/CeGuIsVrVG29Grbvphpc65AAObUaaruuH+AeKrim9txUsqeV2QuknMBzhdvFx2M+S8cndbPDrOoaI7qtnIGolbO3r1LR570abbbLVHhjirDaFxcMfaXBt3loptlrngdDsqVxxlVwe6NjxHaPtYAmq4eETt4hoZXVcP25Lq94V1Na7pGpDXCd1et6zSzdefXOPWdW572yuKVZgPtMdMeRXV4ZditRa6Vz3GSry7nbdPdI0Ko3B8YAjUwiazjtqqz6uapHMcldnVPEqdR1NzWaPf4WnlPmtVh3B9G4xtpfXfXuTrUJMimOa21/UJdSa0Q51QBbvhOybQdeVssOcWj8yVMx3VcuS443Td29uy2oto025WMEABORCeEFu4ChQomUs8lIBUKKUmUAmEEUIQAoJkIQAhAjRNCkIMaCchKQgVRHdBACgmIhAhAp1CVOQkIgoBzSlOlI0QIdkqdIUClREhRAYTN2SpkBA1TpW7JkETDQJRunQQIgKIhA2ygQREoCEQoEQNUDAaKKKSgiICA1TIIioigiiiKCJggEUEKkSIOx5KIoPPOKuHXYXVbeUama3e4tyEasJ1ieYXK3pDoHIar1viKyN/g1zSaJeG52jzbr+68dr1C2o5pbpPhK4ObjmN6d/ByXKdq7nwd4G6NOoKh0JPoqd06JI96xULvuWkOMncLkuPe3djemr7QcDr4xhVW2oVO7LtnDmtN2f4Be8P4bWtqZtKtepUbUZWewl1Mg66c/wDK7emfvbBUInlKSvh7HfzKLhTqD5rWc1/qvx8eO91vsJxTidtaq9uIW7g/LlpvtRFIDprOvmuxwniPGrO2HfmlVrufmecoDI8uY+a8+wzGbnDzlrsmOc6LoqXEVCsCc7Q6NRmC7eLI5eLiy6029W94kvKlWnRvH0KFV7qjnNcHOBJnQlug8lqOMqF7i/D+K4Ze3jan8Sp9y/LTBewRHg5D9yumwq+bd20UzTEjUgyVnFpb0SapAfUPM7hdFykjluOE6keA8PdleJcIVTWp4hXqB8O7moZAA5eq9jwZrqdtmqANGUaBXLu0bcS4tBIWOnko0sgECNlya3dq5XXpmFyHHwny22TbjMdOchUGEjxAGJkaK3UuMrJEEHz5LTGMcqltYPxfGGMY/u227e8c7LPkAuws7VlnR7thJkyXHmVreFbI0LOpcvEvuHzP9o0H6rdFumi2k05c87egUKiClmiDoRlKgBQ3TQgdECwgmjVRAIQKKiAIIoIA5KnSQgCB0TFKUEI0Spkp0KASlcmQQKlTJSgUpSE7t0p2QKdlFFEECZAI80DjZFBGEBaEyDRoigITIAIoCAiAgEwCApgEoCZBFFFIlAQEVNkYKCIgKIoIoAoEUERAU3UQRHVBNGiCbLxztDwZ+B4qalNh+73EvpHp1b7v2Xsi1+N4HZ8QYfUsb1mam7Vrh7THcnNPVZ8mHlGnHn4188vvWvBBdEdevNUhctLzJJjyScYYdW4axe4sK7y7uapAqDQP8/LRaqnibXToTpouO8b0Zn067Ca5e32jlG0DRbinYlzpJ0Oy5XDsQZWpsY3wuiGtn2l0dpigFu3MYK5s8LLtvjydLzsIaWS4Bx2hyxWmB9wS0UabwTJbBhZLe9qVS0uGadNCugtjTbSADxmG7c0nyXTw3L0pnlJ22GCWxosDgA2NIC2dRr3arV0r4GG0crDtJmFsBc+DVwLvMLe41j/JIytpg04dv5Faa6BdVcRTc0TzMwtg69LsxiGtGUgjWei01zfNe6pGozR6K8x6ZZZ7qw55FN0uAkR1gdVWt61W/v6FhQdLqzg0uGsDmfctJe39U1jSpkvrPkNYD8z0XR8H4e+yu6VxUd3tYnxO8ugUzrpS9y16JSpMoUmUqYhjGhrR5BMgx7XtBaQR1TLVyARKSE6VAsSpCaAggVQhMoQgVBGEEA5IJigUClBMlQRAjmmQOyBISwnSkIAQlcNE0aIIEURQQKRqgUzglKBTsgmSoEO6iLt1EBGyZu6VM1AUyARG6BgEYUUQEIgaqIhAUwEJQE0IC3dFAbJkERaOaVOFAiJQGqKkQIqKAICAiooEEUURAQQBMpspCCLTcZ8WWPBHDN/j1+R3VrTlrJ1q1Doxg8yf1WfiHiHC+FcKrYpjF7Ss7SiPFUqHc8mgbknoNV8cdtHbRe9pOJNt7cVLTA7VxNvbEw6o7/7lT+7oOQT2O+fdYhxrwvZ4/ilOLnEWvruOWGuGdw08tIHouLvbGvaVCGkho1g7Qvd8KwOl/wDhFwi5rBFPDKIJj+pub8z815/iuBlziND0kLhyvjlp6XH+WG3B08Sq28S5wnWeYWxtuJKlN3jqEz8h+6s3XDrwNG+6N1rf4DL9izzCvLjTWUdVYcStFNglrG09TJ5J3ce0GMJFYZ5IZBnbVaC14eAkl7x1BKu2nBtCrUzAPLnOzHyPQaLTC4xTKZV0uF8f27DSdUqAPDRJ8ufqt9R42p9+WPqgiI8pI/wufwjs0wyrDqlOs4tdmJNU66baLqLHs+wqxqNy2NNznDQvJf79VrMoysoHHvvjXULdpqN/s1yn1/ylZbXtz4TFFh3jU/FdCMKZbtyhoaN9Ggf4WRtqdw4NA0mPEfRRlknHBQw/CKVt4i0Oe46uiT8Vs6N4zDq9CTBqVW0x71mt6Qo05cS313XF4viT8T41wfC7N2bLcB78p5rOf2aX+tdTxBxqez/tIsMOxWoG4FxFSzUaztrW6aQ1wJ/pfLT5Ez1XoxXiH2usPD+CsIvQP5lrfBmboHscPzaFt/s+dpo434YGFYhU/wDm+E0206hc6TcUdm1PUbHzjquvLHryjzpe9PVigigs1kURhA6IAooogBCCZKgBQKJQQBAo81HIAogigVwSkJ3JUCwlTpTugQjVQolDkgB2SpkpQBId05SuQKVFCogicbJE42QEJmpQmagZFAKQgYJgEqYICAigFEDiAooogIGqYwlbumKCIhAIhAUQgigiKCKCIjQIDUxzXnnaJ26cJ9nwfbVbn+J4o0aWVo4EtP8Ae/Zn5+SD0QuDASTAAkknQLzPjX7RHBHB76ltTvHYzf0zlNvYQ5rT0dUPhHulfMXaP278W9oBqW9a7/h+GOOljaOLWEf3u3f79PJed2zi4udyGgUyDvO0jtOxrtIxl9/iVU07ZhItbJjj3du3y6u6u3K4lzsztdijqdUh0craS+9Oy1lLH+x/huk8yKmGUmT0IbH6Lk8Sww0ar6VYRUpuLXeoVj7LOOjFey21tHPDquG1qtqROwzZm/Jy7LjPAHVHuxOgwuYQO+a3dp/q9Fyc2G5uOrg5PG6rzCph7ZIcNOUKhcYOzNmDZI1ldVXtAZjQ9FrqlJzJ8JXNjf27rNud+5w/XQBb/A6dNzw3K0mVgfatqdQVmw6hUo1xG3VaRGunZ2FjkElu20LYUwKc5hLhqq9hWd3LWmNt1ba1shx1Pnst4wsYa9I1dWyJ3I2CxOdSoCYAIESnvcQZQaQXAQN+S8/4r4zZatdSoOD6p00UZZSIxxtXuMeLaeH0HUqNQGs4QAOSPYfw3XxHHrnH71jnMoMLWPdsajunoJ+K5TgrhLE+PMbGfMKLSHVqxHhpN/c8gvpHC8KtMCw+jh9jSFOhSbAA59SepKtxY23dZfJ5ZjPGPKPtV0w/sue6AS2+t4PTVy+TuHOJMV4Rxq3xjBrp9re27pY8bEc2uHNpGhC+rftU3tOh2Z07ZxGe6xGi1g65Q5x/JfIVVuy9Pix3j282V9p9l/bVgHaLaUbd9Wlh2OZf5tjUdAeRu6kT7Q8tx816HB2PJfnTSe+k9r2Oc1zTILTBB8ivWOAftLcS8ImnYYyP45hzQABXfFdg/tqc/R0rHk4ddxrMtvr46IFcbwR2tcJ8f02twrEG0rwiXWVyQyqPQbO90rs43XOsVRRRBErt0yDtkCoRCKhUUBDRHkgpgWFEYUQA7JU6RApQKJCBQA7JUxSoIkO6ZK5ACldsmQOyBCooogidInQEJm7JUw2QEJhulCYICE2yVFAyI3QCLd0DIqKIIEVAoPegKIQTDZQIiquI4nY4RaPvMRvLeztmauq16gY0e8ryXi/7TnC2Ch9DAqFfHLkSA8fyqAP+oiXe4e9SPZBqdFxHG/bJwdwG19O/xJt1fNGllZxUqz/dGjfeV8w8YduvGvF3eUauJuw+zfp91sJpNI6F3tO95Xnb6hcS46kmT5lWmFo9S7RPtH8U8XirZYYf4Hhj5aadu8mtUH91Tf3NheO3Fd73EucTOp8ys79zoqtUK3hoYXFWLURT9Sqruit0vCwCEkGWUhguKM6IhpdsPep0Pffsh8TCy4ixfh+o+GXlFtzSBO72GHf9rh8F9YscIMgOadCDzC/Pfstx48MdomA4kahZTZdtp1TyyP8AA73eJfoLbvD6bSDII3WWU70vPTkOJuFfu5N3aNLrc6wN6fl6LlK9uACDIPmvYWaSCJY7cHYrluJOEwxj7qxYTT3dTGuX08lz8nFvuOni59fjk83NuM2vxCu2dBhcDmgg7rBfDuHEOBaeoVWnigt3yXtcPPRYS6vbs1udOwojI0HNACwX2MMs6RLnDQbErlr7jSna0SAWzH9S4XHOJr3F6ho0XGCfwrS8n6UnHftteKeNaleo6hbPJJ0kFTgPgTEOMsSgy2m0h1Wq4SKY/U9ArnZ72XX3EtdtxVaadq0+Ou4aejep+ivojBsFssBsadlYUW0qTBy3cepPMq/Hx3K7rDm55hNYseBYBYcNYbTsMPohlJmpd+Ko7m5x5lXHmVkcdFhK648nPK27r5l+1zjxfimAYC13gpUal5UH9zjkb8mu+K+farZaCCvQPtBcQ/x/tSxaoxwfQsi2xp+Qpjxf9xcuBpxUpjmOULu45rFM9MQHX4qnesjK/wA4JV4jKq923NQd/bBVspuJl7YbW6q29RlSnUfTewy1zSQWnqCNl7LwD9pbiXhsU7TGx/G7BsNms6K7B5P5/wDV8V4rTGbqswB3XJZK2fdHB3bJwbxq1jLHFWW127/6S8ilUnoJ0d7iu2X5xtquYQR6r0Pgnt04z4NDKNDETf2TdPul7NRoHRrvab7isrh+h9soFeO8Hfac4Vx0st8bpVcDunQM7/5lAn/UNR7wvW7K/tMStmXVldULqg8S2rReHtPvCpoZkCigUAQR0Q9yAKFQqIIkKdId0AKUpigUCpSmQKAJXIndByBUCiUECqKKIINwnSAap0ECcbJAnGyCJmoBMN1APNRREbqQQmagNkWoGQRQ5oGGygWo4k4rwbhHD/v+N39KzoE5W5pLnu6NaNSV5fxP9pvh7D7aMCsbvEbp85TXb3NJvmdyfQJq30PZalWnQpvq1Xtp02CXPe4BrR1JOy8d7Q/tH4PgLathwy1mK3zZabg//l6Z8ubz6aea8I4y7T+J+Oap/i2IvNtMttKPgot/6Rv6mVyJMunn5q+OGxuOKuM8d4wvPvmN4lXvKg9kPMMpjo1o0b7loHT5rKd0D5yVtMFfJhypS3dZSPJK4Sd9FeYq7Vnt0jVVa7TEBXnjRV6rJB6plj0mVrjqYjmrbdGjZVqjS2Y0KSi2tVdlaT5nosJdVdeYM23vKzNZl8wkYzugBM+ay6SIWkgw1Wua4FujgZBHI8l+gnZnxC3ifgvCMVa4ONxa03O8nZYI+IK+A6rJbzX1l9lLGTdcCPw97pdZXVSmB0BOYf8AksOXq7Xx7j3dp081lpuIjmNlXHiRusStMJsa9/f3FK2tbZhqVa1V0NY0DUkrNFaHingijjDHVrLLSuDqWbNef0K8b4h4ev8AD67qL6NRrpghzSF3TO0ihxhV73D7t9vhzXfy8pAdV6Od5HouqwfFHYp/JZUbU7seJxlrWhTycEvv214vkZY/+PninwpiOKXLKNNlSo55hrGiXH0C9S4Q7HLTC6bbzHW53DxC1Yd/9bv0HxXqNOlb23ipMph/9cCVqOIMXssPtH1bq6DGATvAU8PxpL2z5/m3LrFrhxXXwy6bSZa0PuLPC2kwBpYPLkursMRtsTthcW1QPYdCObT0I5FeCcRdpPD9q4vNdrGAOOadTH5rkeE/tDUsF43tvBVOC3dUULsvmQDAbUaP7SRPUSunkwx+mHdnb6vcVUvrpllaV7qoYZQpuquPk0E/orDnAgFpBB1BHNcN2z46MB7NcduQ7LUq0Pu1P/VUOX8iVnjGF9viHGb1+KYndXzzL7mq+sT5ucT+qrU3mm7+07ovA5AqAQOa7seo1ZarRo4GZHxWCoyabh1ClW4NvSJc0uEzpyVYYzQM+B7iegU2w0xUAdFny5hCxURMkAiTMLMToAAARzG5XLemrEWxMoA5dkznarHPkq2JZ2VDot9wzxrj/CFyLnBMUuLJ+5bTd4H+rTofgucBjVZKZS4o2+keDftUA93bcWYZ0BvLIfN1M/ofcvceHuK8E4tshe4JiVvfUfxd27xM8nN3B9V8BAE6hbHBMexLh++Ze4XfXFlcMMipReWn0PUeRWdw/SX6AIwvBOz37TVpdtp2HGNIW1bRoxCg2abv9bN2+o0XuWG4lZ4vaU7zDrmjd21QSyrRcHNd7ws7NCwQgi5KgiU7pkDugBSpilQKgUUEAKV2yYoO2QIUESggVRRRBAnWNOgITjZIE42QEIjdAIjdAQmSpuaBkWoBEFA0wgNSpK5btP4m/wDhLgbFsUa7LXbSNGhrr3j/AAt+Ek+5B8x9tfGtTi7ji8LKrnWFi82ts0Hww0+Jw8y6fkuCruLqGadWGUr3lznFxkzMk7p47yjUaObSunix+lM7piGiHPyS0Hd5Sa4nUhZg2IAB9601pXZC3opB5BZIMgIBvlop0hieOojzWMsBPRZyJ/VK5oiSIUis5u6wVgQ0mdOqulmk/ksFenmpvHqiWrbSdcu8OjequU6TaTIaIWCxcSCzodlfbTzAy4CBMHn6eawx/bRgLdSo0LJklFomQFfRsQ3N6r3b7K+LfcsZxTDXmBUNKu0e4tP/ALV4WwDLqvRuwm/GH9otg1zsrbllSgddzGYfNqz58d4Lcd/J9ts20Xzr2+dqlHEcWfwhhtwx1nYvi+e18CrWichInwsGpnYySCGwfTO1ntDHAvCLn2jwcXvWmjZtGvdmPFVPk0bdTC+KsWta9jetr06riKxNU5zJzTLpkGZOuu58lnxdXZlNuwdjb8BF1cWDats5sPdQZ7LjoYyCcpiTqBoW67rpMM7X+J8Mbmtr+iy3qQWMFuzLvoQZhxI0PizTpBheXMvn3Hdd4R4fZk6Drlk9TJhwknbXS1SqPp1coLszhq2TmcPMQHH3h4157LbPPd8lJj1qvVLrtz42uM9FuItoFzQ0d3QYC3zhzZBPIH1GZcpivEOM8RVg2/xS6uSTAD3nUzMRyOo5B0AeDWVpKL2VKfIgaEaQPI8hryhv/UdtxhGHm7uWsEmfCGkTMnbWSRp7J7wE/KcM8srpW4Y4zbHZcKfxINL81VzgQHZZPnAEzqdQM3QtYYWv4p4Mt8OoGsy9Ac4FwZkDi4f6p03gnbaCSCB3FzUpYRZkv5s23zQCBvmmIP8AU0RAkSBxOIG84luXVjTqPtKb/ETqHv6HeY8yeXmujPGY49s8bbX1F9njjuvxr2fW1LEHE4lhcWlYu3qsA/l1Pe3T1BXKfawx00MEwnBadSDXrGvUaOYAhs/Nc/8AZ/vK/D/GQp1XZLfEKTqVWdACBmafdB+K5X7QnEp4g4uZUYSbcZu782tOUfkT71y43eUif49XbyvSYgpnNkeXVQamdPipGYGeWmi7Ilie3XXZVH2jA7MxoGuohXZ+KSJ0Gnqos2lWZEmExMDfyTVmimQ7mUo8epWVna22J35Ic0zxromY0c1XSdgBr1TtbG6ZrOayZNCmkELoGhCGeeaLm6JI10TxTs7XHktlh3FmN4S2pZ4bit9Z274dUp0K7mNc7kYBWsiJJ0WKzmpmqE+0dFW47Nvqv7PHaniHFVO64exy5ddXlrTFa3uKnt1KcwWuPMjTXoV7Wvijsgx48N8f4Ne5stN1cUKvmx/hP5hfa+yx5MfGpl2gSndMlWaQKBRKCBUpOqZKgiV2yZK5ApQRKBQKogogidIE6AgJwkCcICEUvNMgKYJUQgYIjdAIoGXz99qLilv/AMs4Zov1b/xtwB5y1gP/AHFfQAEmOphfE3atjjse4/xy8L87fvb6VPXQMYcrQPKArYzdHIOPjMqxanxe7dUnvcSY2VmycXOiNPRdfF7Uz9MVucjnsInK4gK0NwBp5qtVzU7+q06BwDxp9dFZYDHkfmr2dqfQwTJmB5qEDmETtqCNVImCDqp0ghGuxhKW9ZlZAC4g5QI5I5HHfVRpKvkM9fTog6n4NYWfIRrvpqQEjmkDXX6/3U6Q0TWmjfVG9RIWwaNJ+Sq4izuLqlUjQ6FXKEubICxk1bGu+ikTsEGNgzIhZNwY1/ZI3nmJjr0V9IM3eZlbvgu/p4XxVhN291RlKjd0nPLNXBuaDHnBWjEz9brPTqGi9tVhgs8Q930FOtyw+31Jwfc0e0/irHbbiS0Y+jUaypY0idaNJnhyT7w4+ZKnaZ2UYA/AzZ2dkyhUYZpvb7QPqt3wRSt6P3DFKDGtLwx5cObXgT+a6/i3DXXlSmxg9vmvLudu7Pp1zGR8L3+H3OCX1S1uAWvBIB1AeP1+fomoVgRlIGQakaZR6iC34tbz1X0/2k9nmDYjgLMN7im27r1m5K4b46biYkeWuo5r5kx3AsQ4WxevheJ0nUbm2eWzyI5OadNDygj0W+GflGWWOq2Fro5pa7WCGA77Rp4vScj42GUxlXccOUG0qP3ipDGkHkNQDBEECeQOZrWiQHtAgrz3DarhXh9PM0kZ8u40Op8JHX2mToddZXoGP3X3DhumWugVGCBl3gERuQ6Bp7T8swQA5oHZ8ae65ua/Su+0vu0HiKjgmFjR4NSvXJJbSY2MzzvMQANdSGjTVeoWPD2G2VjSwqhbhtG2bkZI1d1J8ydSuo7Fuz+jwtwXTvLukDiWLsbc3NQ+0GHWmyY5NIJ8yrl9w/8AdsQa5vipVfGx3UK3JyzxqvDN5ac7hnC1Fty2rkDQDGmmi8W7ebulX7Ra1lQaxlHDrWjbNY0ABpy53fN6+nqFmMzGARJAXx5x7iX8X47x29BDm1r6sGx/SHZR8mhcHxbcs9u3m6xaZjQNNvX6+oUJ8QkaR8E7QMpMgnp9fWqjmzp8v1XquLbA5oGxBaecpA2TsYWVzcgkiOSNOmYBJjXZVTtSuiHVmMH4RJ9SkDdNj8UQe8rPqRAcTv0CyaiQN+azvtZiyk6rI1vKQmDYEj4JmgkbbKE7RogbBQkx5J8phDKdRCaNsRQiExHilQjqo0hiunZLd7h0RtGRSaNdAsV+7+QBI8TgrVuDkGiSdp+lm2rPoVmVaej6bg8HzBkL7x4Yxilj/DuG4rRdmZd27KoPmRr85XwYJYZB1X0/9mPik4nwrd4FWqTWwyrmpg790/X5On4qnyMetmF+ns6UopVyNEJSnZEoHRAEqY7JUASuTJXboFUOyKU7IFUUKiCBONkgTN2QMN0wSjdEboGTJUyA8kQgNlAgYbpkqZByXanxh/8ABHBN9ilMj728C3tZ/wDuvkA+4S73L4mr1HVKhe5xcXEkk7kr6K+1TjbW22B4I13iLql48TsIyN/9y+cHSSOa0wgwvdCsWj5eAJBVZ4MndS3qGnUBJ2K6MLqqZelvFW5K9vVBkOBZJPnIVi2cHtAkR5LFik1MPFWJNNzXSPcP1WKwrAubO2xW1/spO42PduiTpPQoFh9+0T9eSzCIOnnqle2CJ6chP1sraV2xRqXch0KZrT+mqj2QRpp5JA8zqduqrU7OGA6OI9J+uqBaR0kfX7oiCNQAPVFp0Jdv0+vepiGoxm3JoZgNW6oWL+8ogjmtld0u8pFsyTp1+tlpsNcaTn0nTLDCyymsmmN6XmtGaSD5AfXokLQDzhWCCCQSsb/anc+inRtjbLSCNfVZmtzeh+ax5JJG5B3WdmrQ7Xz+vrZWxiLX1P2TXn8R4Hwh5Mn7s2mfVst/Ret0nNu8Oo1nCXNbPvXhP2ebr7xwpVtjJNrd1GxOwcA4fmV7fhZJs69H+mY9+q8vXjy5Yuze8JXE1c2K8Qgu1ZRIPwK4r7RPA9LE8CHEFCmRe2NQMLmj26TzsfIOj0kr0LAbbWtdHd9UifIFcB9pPjOthWH2nDNhVirfsdWuw0Ak0gYYz/qcD65RylU48r5dJzk8Xh/DmD5X0bq5rUWOpkZGZtNJ0JkFmwBc0gNPtbgHdX9P+I45g+H4lWcLK4uaNOvVDGtcGuIbJgAEwNDAzAZiIIWo4TqPfctDntLXObnOQvaeYJbH8wH2hT/H4ifZC7LinDaf3H7y1rmPoy+mTU7whwiZcPbLTlDn7H+U1ugK9jgn4PO5brJ9WYo1tlh3d09CA2kz8v0VG5tP+AtCd2EifVJa4k3iHh/BsTY7My5oU65PmWCZ8wZV1p7yyew7sdK5OT/bsa8M1dufxu8bg2FX+IuIDbS3q15P9rCR8wvhum51Z5qP0c85ifM6lfXnbriP8K7L8be0w+6bTtG67l7xP/aHL5HtWDQ5Yjn0+v1VPgz7bc9Z2jYEDXkOiD2kidvT6+pWUMIAy7b68vr9EHCRA16R9fUL0nJthy7aSOpUrfybOpUbq6IHqVlaC52p0Okcvr9lWxFzXPZQA09t2vw926hMU6VMNY0TIAWXKenqnYOeX4JvdsstLsZaCdAU7WRrrCYNJjqszaYDSdFaRG2IM6GZQc3wyRCsZYb7MxssTttFOkbVi3yMoCCdE7tJOUoMEkaSSq6WUsRAc6gzXV6v0WeAROyp3oJv6LADDWl3xWzpM8ImNfkpxnauV1CuECeS9R+zbiv3DtGpW7qmRl7bVaMT7ThDgPkV5fU6AaK5geKXPD+KWmK2by2vZ1W1qZ8wdvft705MdyxGF7fep2Sqhw9jdvxJgVjjFqf5N5RbWaOkjUe4yFsF5roKgd0yU7oA7ZImd0Q5IAlO6ZIgCDkyV26BSogVEECYbpQmCBkwSohBk5KBAbIoDzRCCKBpTD5pFUxnFKWCYRe4nWMU7Og+u7/paT+iD5L7e8fOOdo2Jlj81CyLbKn08A8X/cXLzTvsrtdlfxW8q313WuaxJqVnuqPPm4yfmVrKjDlkFdGERVgNbUEiFXq0S0yPT0SULk0nQ46LZU8tZubQhbybZ26GiW1rKpRcPbYRv6rT2FYwJHkQtpVBtg57No/daKhUy13t6uJCZ3WjB1lCoH0gTEx9fmshbzg5R5bKlhj5p5Tstm5gc3NtmOhjf6lbY9xleqr1AOUCenXb9FXc4GpBA96tVYjeCfl9aqm8DP4lXJMrI12Y6Rpy81lidQSYPXYfRWNjmjX8wszWeEjWNp+vcphSO0yk8tP9/mtDct+7Yjp4RU/NdEYLIzQRr7vorTY5Qd3LKo3Y6dFTknW1sL2sMdmZIHLb69yEAu9rbkks3ipTBPMLM4QNfr60URZi8Idrt0+veszJmHAZuv170oDQBIiNvr4LLTAHpz+vd81aRW17X9m6+y3WMWJO7KVdo6wS0/8Ak1fRGEn/AIupT5VKfzH+6+Vew6/dY9oFpRnwX1CrbnzMZm/Ni+o7B+W9t3DYuy/ELz/lY+PNK6uG7w01mDuZSsXMe4NbSe/O47CCZK+Uu0jiKrxjxliWLvcTSq1SygNfDSbo0ddQPiY5r23tG4q/gfC2L29NzRc392+zYCYAaZL3Ho3LoTyDpXz65maoYBO/tHITzgk+wYkz+BzZPILLhx7tW5L6i7wxTNG7YZMk7tdlI5kh34dpzetIaleh31AX2HGlTaMuVkCmzLJyksDW8vAXGmz8LC4u8TQuLwyiA5jcsk5WgCmWySfD4TtJHgYfYqDvHbrusPLKluWlzXMyuc5znaFubxku6ZhNR34qjSweFy9X491NODm97dv2BcTfe+Gbrhq5qZq+EV81DeHW9TUEeQdMeTm9V6lRrZLhzIltRke9fMmAYzU4K7R7G9e3JQuHG0uw4AZWvMOLuhDsriPw+FnJfSFCsH3VIE7zsuX5H45WOng1cXjH2p8XbSwbA8Ha4h1e5qXD2g8mNyj5uXz9as0BB1mfr66L0n7S2KPv+0llgHHu7CzpsAnQOfL3fm1eeUaZDQSDPTr9foFp8THWO1Oe9i6DIMe7ZJUGrQRBA3WaCAGkElK9syACR56QuzTDYUqciSYG7ndR5rVZjcV31y2M508gNv1Wzv391aljXS6rLQQYnr8vzVGnTytAJA6yqZfpbH9ma2ZOh5wjl68vLZO3LAnWdSi1pGuuyrpYGt1BOkbabqw0EDTYiBpulY2Bt7lYDY6wBroryK2sBb4eSrVBoefl0Vx58MafuqdYFo/MpYjFWcZMaLPasl2qwkZ3AA+UK7Ry0KT6rtGsaXKmE3V8r01gHf4pXcDIZDPgthIYyOipYY0tomrUOtQl3xVp753OnNaYzU2zyvegcQTyChMCAdAsZq6zKelTLnan4ql79LTp9cfZ5rvrdl9g1z83dV61MTyGeQPmvSSvDfsu8QC4wvGcCeRmtqzbmmP7XiD82/Ne4krzuTHWVjoxu4KXZEpSYVElJ1UKCJQA7JCmclKAJSdUxKSUAKihUQAJglRQZBsiErUUDhFKEyAphslRBQMCvOPtAY0cI7NL6kx2Wpf1KdoOpBOZ3yb816MvnT7UnEFSriWFYCx0UqFE3bwDu95LR8GtPxU4+x4PXeCSkohtSQfmsdUmd1jZV7twJC6sVae5w8kEs0PSVWoXD7V5a/QbLc0T3rRABEa/XvVW9tmPDiR09y28fuMt/sK9y2rQJBE7GFoKr8txm81lrF9E6OkKrUdnMndZcl3F8Zp02G1SBIO4/Rb0QG7iRy+P7BcthNWW0vgV0lE940EDTQ/kt+K7jLk6qV2ySGnr9T71TqAiDp5/XuVypDWQDpyH16LA+nOxGhiQVbKIjDTeZ1frsrFN0CSfZ1j4fHZUzLXEcxurVM8pB5A8uf7qsTWUnKSHZiBtzP1oq97Q7y2eyNIMD4qxI8Ml0GJ8vqVHwI10iT8BKtraJdNDg7wC6i4+yY9x0W0eJkTE7/XxWnqf8FikbNetsBnGo05/XxWWH6a5fshmNPr6/RM3cECTy+vgme0dJcfr9VGAztGu/wBeoV1HRcHYicH4kwnEhp91uqdQn+3MAZ9y+v7auMzHtOjHgg+Ur4roOjLlcQSYB6T/ALj4L6y4PxQYpw1h96DJrWtN59YE/MFcf+QnWOTo+LfceP8AbNcVXcXV7AOBp0Cahp5Z8VQ6GOc5Q2P7g46NXn9Ok8vBgkATOXP+Iax+PXYfjeC8+Ehdz2pXNK54/wAerl8sZVFI6mGhlFgqHTUFoIc4jUtAa3WVyzab++ghzHAlzoIaWkDxa/hLWnX+mk5rR4lHHh1EZ5ds1qDJbULGsh+cvqFzABAqZn7lg0FV+9QFpbsV2GEXDqddrQ54e17ZLwM4qAACRsHhsAs9ltM94fEuXtQaeVtMFj2lhDmU5NMtHgIZzLQf5dP/AO24udstzhrKdGk0O7tjMp0c4vY1g1Pi3dSbm8T96rXFo0auvi6c+facaYcbzDXVKTDmpsmnlkkCY8M6mCC0Hd7294dF7hwRjTcZwvBbtrw7vqDZIdOuWDr6heUYjD7B7HZwQHZ+8IDmkNh2YjQOAADiPYa1rRq9bXst4hGD8EXN9cOyswtl1U8QiMocQPLWBCx+dOpWnxL3Y8c7S8Wbj/aVxBetILHXr6bCBPhYcg/8VrWNyskb7CT9eXwK1uHOfc3Jr1DNR7s7upJM/mfmtuxuxIOp5c/r9V0cGOsIpy3dY3TmIadfh9f4TNZr05en1r8EXTInU76Df6kfFY7l5trVz2HxkBrJG5P0D71uzUr54uLxwBltEZAZ0PU/GR7kGsA8QO20/XmhRY1jANBz1+vNZDJIIiJ5fXksq0hcoj2j5aR9bJ2snXmeu/1qo1hLRAcTtKyU2EAbkTt05qZEWslOmTB3nmDqnIgemmmsJmNMatM8/rmi+GgN8t1eRnaqvlrZJ+Kp1hJgHQ9OSv1ocJc6T5BUKu5G3l1VMl8WOk3ORIny+vVPitQNtG0ANa7g33TJWS2p+MSJA+v0VbFnj78wHUU2/Mn9kxmoW7pobSpgDYba6rC+q58wfNYXVjXqBrdT5K1Qo5Wyd/y2Vd3K6iZJO6ahR2JBWfRjHFvpqix2UQQJSvIAHT0Wsx0pctvQvs+46cF7SLKi5xbSxGm+0fJ0JIlvzHzX1yvgnCsRq4Zitrf2zi2rbVW1WEci0yF932Vybyxt7ojKa1JlSOmZoP6rz/kz8tujjvTMUHIpSVzNAURQJgIFJ1SooIA46JSi7dKgCihUQRuyKVqZAwKZIE4MhAQnGyQIgoHUQUQMSAJXxr208XW3F/HV7e2cm1oNba0nH8YZILveSY8oX2NWLPu9XvDlZkdmd0EalfAWJU2tua3cuL6Ye7KerZMH4K/HOxXcGk67ous+8Z4fjKwvnqQUtO6qUTqdF04xSrFu6taVAHSRMFX6zBVYSBBhVqV5RuGQ+J6H3KywtcxwEDTbkN1viyyc9fU8ryCte5sLe4rQ8UxseS01Ru5hc+ftrPS5hdQtZG0O3XV2bj3chx6RPPVcdYOyuePQrqrCoC1gI9qPjp8lrwXpnyRdqSZbMHkPj+6r1JidIAnNOyz5iW6ATppyGywVHDXR2xHyW2TOKzyQ/Vh21TU3OzjQdQCg52oOs+RQa7QHLy1+aoldaJ/u6Dlt/hO6kYMk6zA+KwB5cB4SNdCPX/Ks0nB2QwZ6uG50/dXiGi4hoS1tdoALdNOXNWLGq24oCoTIiT9fFWr6gLi2qNMAkTHTZajBK2SpUtz7TToCsrNZf+tPeLavaZ1MRv18z+aUeFxBBAJ18vqfksj5+A0EdP8Ab5rG/UjMdt/r4rRWLdrqZBOv1+q+guxfFvvnC9O0J8VtVqUY8icw/wDJfPVu4ycxAMch8f1XrfYjiJpYjeWjj7fd1QPMSD+nwXP83Hy4bf00+Plrkc1jt26/4oxm97yoTUvqjmua0FwyvIpkDmRlcaY5nvCdAFUa0CMhEgNjIM4a2fDHN4Dwcg/9R46EKjSrOuKlaode8fVfBfAcSZdLuUxBd+EgMHtlbGjLiRTzvcXDLk8DiXN0j+hzmhpHKjk6lU4/6wz9s9EubBfIILtGvLssS5/i8gc7n/ibNIbLf4cchIBcKgc3Wm0Zw8NzNytOmYNJcxvs06RdPiC09kzOGPZDgchaaDILgTmYabT1MvpMO7g8uWytaoY3MXU8uXMDTJczIDmlpGppz4xzqvD2bLfHplkvYrWpW2HnuwxjG04aKZJbGmQNndoMZZ1fLah0YuLoY7907IsTt2PAdfXv3Zuu7S/O75NhbTjHEO4wqtSdIc7O1wJ2OWTJ5eEySNG03d2NQvMDd1atvbWEvyMqOrFrwB4nADblssfkfnlMWnD+MtX8NphlMudAn4gfUn3K+IzEajXYae766LFaU2tp8xrvH15ee6zhhboZiYE6/WsfNduM1NMbd0A0Oc6dzOYA7fWp+Co4jUNS4ZSMxTbmM/1H/YD3LZl+Sk+sZLGifUcp+Q/6lpGuc85nCXOMu8if91OXSMWZsgjlGkfBHKXDmPMD66pM8DUx9FZBVaXe2DGmv6/BV0vtkYBmHgG6zMhpLY8Q6rD3zWtyzJAGwmNPJN34NQnuqmv9sc1aRWrQbI0aJ1MJXkB41PosTbh7YikJ1/GNvRIe/dqatBg3iS78lZXTFWIa3d3uKpPqDN0JPxWx+5UazQK1aq4zqGMA+atWGFWPeNqNtn1CIcO9cTBHkqeNq3lIp2rfBJ6azryXNYzeOfiVemwSQ7LPuXT25kOeRoSTouUtqYrXVW4ds6oSJ9VXl3JJFuPW7au2FvkYXPEO+au5gGgCT7lgzgDK2CNk4rMaACdQpx1jEZbrMNRvvsSsNxXlwps2RaKleQzTVPTosthmdDn8gm7l1EdTujRaKADnDxHZpX2x2e8ZYVxrw1a3uF1P+VTZRrUHe1ReGgZSPyPNfD9esS+HHxFe/fZUtLoXePXcvFqaVKmRydUkn5D81y/JxmuvptxW/b6GKChQXE2FI5MSkOpQBTRRAnRApQRKB0QB2yiDiogATgrGmadEDJ2lJKIKB0UEUDAopQUyDge2rjOlwjwVc0mVIv8AE2utLcA6iR43+gafiQvjm7eQ4lhXqH2heJqmL9ot1ZF/8jDGMtabeWaMzj7yfkvLqxDnaOlb8c1NooUb2jUd3dZsOVl1rbOAc0DL1mVrK9DNrBBHMLHRva9q72i5q6MbGdlbQ2NBwluWf7VjfTq28Bjy4EaQVntbujeg+MMdzDhofrVZalvUyRlDmgTLT6LST9M9/tq7m5D25Xkghamq8ZjBWxxChpLfVahwLSZWPI1wWLI/zXAc2/qujw0+BoO3+y5mzMVj/pK6HD6gNPfUc5UcNRyTptmlhpwQ46Rp6f4WN0atM6EnXnukY9p0LwNwCPelc4zLT8+crotYyMbo0OsCUwLQQQCCP8pHOB12On5INdvrqqrLLXAuBkggAz8FcY5jGgRMjr9aaKhTAdpm5azyVykQGO1B1gGP9SvirRquEGDmygjSfP8AZc3dh2H4qKk5Q4/qumqnvAcrcodoB11OnzWmx63FxbCowQ9m4+vVRyzc2the2xAD25m7ch+X6JSAIB16A8/rT4qrg10bi2ZJOYNyk9OX7K68gwWGen17wrY3c2reroaTQ2J/3+oPxXc9ml2+y4qtXOcIc17HTz0n8x81w1NwbEROn+P0W4wu6fbVBWo1MrqbXFpjyj9R8VOWHlhcUY5eOUqhhVw6u3QjXmG7y7wmOpJADf6oedFvbUsqe1kLMpBzO8JaXSQTzaXZi47vqsgaLkMIrOFCkwgHwnNmdlnSHSeUg5XO/C3LGq6/DGl7m5RVqvLmjLAa5zz7Ij8L3AZWjakRmOrlx8f6dGbe21OrXjOHOc57szXOyOcT7YLh7LiRL3D/AJbh3Y9pWM2Vudhe95LXA02im97iJaWg6Ne4CabdqRBnVyr27mPY1rHNfTc1pBiWuYXQzTfK5zcrRu6swPOix4hXFOjVLnMdla4u7x0NfLhnzOH4Schqu37yGjSVtfTGOT4oxAXAYxj6eQNGV1MeDLMtLR/RPiY06ucXzouVwynmuHODCBOxMn0lbHF7k1KlWsXVt3GXCHlxE6jk87nkyCBuq+B025BmJaD5fL66rDi/LO1tn1jpuaYOSGgknTfU+X11WWDmIBO0QNfrn8QlpgwTmG8kjy+ifgnp+EOcTkYwZoOwHP4R/wBq9COSsGIkupMt2vc1zzmdB5A/v+QWtNJtH+tw9oEkrLSufvL312tjNq1vMDwwPgrD7Zzmsj2IE+R0S9pnSsxjcsCkwwDE6zv+yyt8MNLabenhGyyU6J2gzrEe+EYAcdWxOp+KaNgHOGucjloYPJCXTq8unzRc9jNS5jQOZOh2WI3VvmAbVpyOQkkfupR2Iyn2vZPLWU7CBI3gzvv6LHLyCKdKq6Bq0sIHzhH/AIlsHuMoJnxvAhE6WWENYQ5uu41V+xgUp0JJnaFqslcgg1KTRygFyy0HVqcB9zWIGkNAbA+CtjVbFcvFO3rVZ9ljjHuXI07tlOmBMabLqMYItsJuyGuHgyid9TC5CytXV3gkHKOa5+bLWUkbcU622NKvUq6U26dVsLez0zVHEefRYabqdswAN8oWQMq3GtQlrekpMd+y39M/3imzw0htzKq3N02g0ucQXfmpdV6VtShupOw80lnh5rkXN4crZ8LeatcvrFEn3QsLardPNaoQ2k3WSvqP7L9/SqcMYvYtyCpRu21IHtFrmCD8Qvmwk1IYwZKbeQXX9lPHVbgvjWzr5v8AhLlwtbpnJ1NxgH1BgrLm4vw/7Wwz/J9lKKSOWvmpsvNdJXFIidUEEKUpidEhQQpVCZQcgBUQUQQIgwlCKDIFEAZRQO0opEwMhAwTAyEir4lf0sKw66xCuQ2la0n1nHyaJ/RB8c9tfdVu0/iCpauDmNuodH9WVub5yuF73Xcz0K2eM4lVxDFbq/qmatzVfWf5lxJ/VYRToXjZjK4Ls48dxTK6YqIZVkTryQuLIinmy6brE+0r27i5gJaN1doXXeNaKoMDTzC0mKlrDbYdTr0gWOh45BWKdO6tdnlzQT9fJKwGi7wu8O8e5bWi6nVbIIJIPP1WmOKmVa65qULun/NGVwmSBrP6rmr6g2k+Q6Qei6u/s21AXAwQNRGq5K9aWVSDyVOWL8dY7YRXGvUfJbmxeYK0lF0VmHzW1s3a/wCVz8a+TcU3uOgyjX90Q4l0x1/RYGEQ3wj3o5zMZdJXTtlpkMmTAPP80PdmEGJ9yTvHA7DT4Ite4DbXcqNizSBH9MH/ACrTPE2YkE/HX/KoN1LRJiZ9Fdow6DJJMe7ZXxVrNTo5i00xABBPvyrDUoh7MjgILQD8llYHCnoZlu316JawdmLgYEEa68itdKOdw1xs8QqWrzALv8fqt9Ukiev1+p+C0GOsNtesuGTBOq3dKqK9Fr5EHWfX6PxWXH1bivn+zMEkxoTz8/8AEj4LZYVVAeOQPLaPqf8AtWs2ImABof1/X4K9aOitmcIdz0+P/uW+Htnk1lJhtr+6tgB/LqFokTIk5RHPeI5zmOjV1WFvbGV3dvYWuz967wls5XZjvlMNDzu94bGi0GJMFrj1Zzi0d9SFSXmG7ZXEn+nQZueWQN1tbGrUbcNyhwdmEB7dc0ZQCP6o8EbU25XnVcOU8c7HRveMdcx7gYdnLy54JeQx5e4Q4uOzXkAtqEaURBGq0+N3Bp2rg0jK8NcCW6c2A5TsJlgZzJFU7q1RuGijr3eTJqa0mmGB0S/maYdNN53rEtOy0fEd2TLCKpIc7MKroeTlhzXHk/L4Kh2a0MhOS6xVwnbkcYcCxjGuMPOUCZJAPXnqCHHm8dFsMNp5aLWjSdx9eh09NFq7mK15Rp7ljdXZYPQachABA9/NbuyZka3Tfb5f4+B0U/Gx62nmv0uMcCTLCA7UD3iPyCq47V7uiy1HtVgcwnXL9R81fogOdsTGx8o/b9FpLmp95vatUGR7LY6aefquz6YT2No19GlTy1AyGwQGzrG4n0VqauUB1Wpo4asIHP08lXaPB7RBAP5dFnYWse0hxJBPnpJSRNp6dBjvbdVMdXny/dKLehUY4mm2oQN36kbp2tPLKdtffzTNa4l3WREenzVtK7IyhTpullKk3XfKOvosjiQdDB6AbD4ItbDsxGuY77FAROgE+anSNjUbmBLnEnz6rGTs2G+em6c6E+FpM9EpMnSRHIfkgBOhLgPclBbAgk7SeikRDp93RBkOPIfqg13EzsuGEAn+ZUaP1WloNytblGi2PFlXJbWrBuXOd8BC0lGvWfpTYXOiNlzcmU863wn4tpTDKcucQT5o/fKtwe7tmZj/AFcgsVCwfU8Vy/T+kHRbGlVbQpZKLcoHMKcd1F1GOjZUrb+ZW/m1945BZXPe4kv9wHJOwCmwlxgxKr/e2NfAGZw2AWm5jFdWrBcy3pZnQCrHCeHOxvijDLZ7+7ZXu6TC48gXhU6drWrnvLgd3T3A6q3RvHWVelVtZY+i9tRpHItII/JUyxuU2mWY194BoYMo2bog48lTwbEm4tg9jiLPZuqFOsP+poKtSvJrrBRRAlAHFKSiUpKAIHUqFBBCVECogg2RCRp5JkDDRPKxpgUDJmmEoRQOvO+3rHBg/Z1eUWuy1MQey1b1gmXfIH4r0NpXz39qHHe8vcJwOk//AJFJ91UHm45W/IH4qcZujwKq7M+epVfvH0amdhWYteDJBj0UFHvNCV1zpSrVtesuhlLofsQTospoNd7bcp5mPRaypYVWkPYOWhCuWWI1WtNKvTztA0keq2xu+qzs/SwLQFpiq12mg25JRRr0HZ6RGk6A+vyVoNpVW95RqCm7+l2o5of8TS0f42+Qnr0Wume0ZfOqE0q9IidAY5z/AJWjxawImq0gtPIHbyXRMNGq4B4AfMeL15rV43RZQpHIWmRMN2GgVOTHcTjdVy5hjwRyKv0Hw8QYWudq5XKZIhcmHuuitxSeS0axHyTS4Ea9dlUoVfDudeiyitrqTErbbNkLodEH0WVmYiRyGh/ZVu9E7nzhZ6dfwS4n1TaKzmWn2iT/AJWe3e8NbB5ft+ywF88xHkoypAgmPMDyK0xVraMLhIAygTIBPmmdLmmSBp68yqlOs0ukOM84G26ztqCC7XaHDykfutpWdjXYzamvZ1ARq0yPr3qrgV2XW/dk6sJH6/lK3VXK7T8LiZ6clzLmnC8Wc3UMfBCz5J45TJbHvHToCPCZJ8/r3H4q3auNOD8Ty8/yPxVNrwWydRv9fD5qxQljh4pAMCOf0QPitcb2zyZeIaYb9xuhoQXUtBJB3aY56h2nqs+EOpmmXVDTy5TmzuJYGRldmO/dzAed6gIjZDFWCvg1WQJpFtQHaIOuvp+awYPXLHtaC5rmuBa5rZcHAeEhuxcJgDZrHAnULD5GOs9/ttxXeGnSVLqpbgumox4f+OC9rwI8Q2zhpDSPZZTIduubvKoeXvJa1jWjR3ia1o0E8y0EgdaoOY6BXr66aKDQCxlMMkalzQ0dDu5okGd6w02C0OI3TqNtXqGWvHhEkZmv297gHR0axwA1XLyXfTXCaa6yJrV6tY5/EdM7pdG0Erf0xA5gARE6fW/xC02GUw2m07R5dP2/ZdDaUi97JAIGsTt5fkPcV18M1GHJd1L6v90tMm1arI35b/v8VraAE+1pIE/BZb2sLm4e72WtJY0DUaT/AJStJBzQ2XHblutlIIkQA4bb+5OHuzeF0jXQ6dUusaZfoBRxaGuLoJjaNOakZ2tdPsAAgDTpPNZGgFoAHPfroNVjYW5omes+/VWKWXwhrtRt8tFaKlY7M/2XOG/vUdJZrEeW480JFM+FxgnnySvJ6mQdPNAKrhGhJPIwsebqPnqmJ0GpI80ocZ6xy6oRCWgbjQ7cgoSRMDL+qE7kAEcxr8VGOAaQeWslIVzvFDzVvbekQIZTn4n/AAq1CoWNy02Qlxi6a7F3ujwthsegTtuKb4yNJPQLjtlytjpk/GRbYKrozPaAd9077ulbw1suf5CVjo2tauYqvDG8wOS2dtY0reHMZJ3zLXHd9KXU9qVC2ur1uZ00qZ1jnH1Ku0KNC1/5bO8qEauPJZXU6j9H1Axm2nNI57aYhjsx5/utJjMfalytCpUc92ZzySPkpRpmQSPepSpmq+XFWizLT0U7uSL0+s+xvEhifZvgzxvQput3erHEflC7Mrxz7NOLd/w/iuFudLrW5bWaP7Xtj82r2I7ryOWaysdmN3BKQlElKs1kKUolKSgChUJSlBCog4yogUJwZCQFEGEDhGUEQgcFEJQUUDDcBfG/a5xAeIOP8Yu2vzUmVTb0/wDQzwj5gr604nxZuBcOYnijjH3W2qVR6hpj5wvhm7rPrV3veZc4lzj1J3WnHOxltstQFpEo1bXujLYI81SZVdRq5uQW3oubcU25TmMaglduMlYZWxWbWyAtcY5TCzUmUbgaZYA9/uWWrasJgEwRCpG1fRqA0zBj4q8x0rtdFiWtMHTynqd0T39qTlIMEjT3oUr1zMoqtybaxrz/AHV5ho1zLDEz9fNaSfpS1SZiDCMlek7XmNwNEtW0tsQpZWXDgYiHjy/xurb6FMEio0ExtG+ySraU2sL2gtIG4HzU6v2jf6cXi1iLC4NOQ7zCSm7wjWNFseIm964V9MwMEQtVTdLAuPKeOdjpxu8Vyk85YlMKmpMrC10c0Q73KyGYPPLZW6L2d24ujaSCY5KgCJ3WYn+S4AyS0g/BBdpuPQxvusjXgDcif8qpQqB1NvTKNT6BZs5iJ9PmplVsX6J2GZsnmPXmrVGoHOaDk1EA/BaynU9kEiPy2Vqi5zWjTxD9ltjWdi+9uYAg6wJHTZaHiG3L6TbhgjIYPktyypoWmANxBHmkuaLK1KrbugBwMRyOqvlPLHSuN1dqGFXPf2bIPiAjXr9QtlS0Omp2nl5f+1c1g9R1C6fbO0M6fr9eS6KgQ6ZMR8voH5KnFluJ5JqtvSPfWzqJnxsc0RrMj/b4LRYVWAph5IAywZ5CZk88vPq9zco0W3t6wbERpuJ8z/8A6+S0LD92vq1Fmbw1jkye1vIjlmAII5NAPVPlTqVPB9xsrqq9xGrg4OkFsZg4CQRyzAGRyYwkbrTYvVcxtKg0syvgEM2LW7Bs/hB1B3dM9FsS5vdAyzK1seEHKG7iOeQGXN5v1Gy09681sTcHAt7sDfed9f06CByXDJvJ0eo2FiwkNAAka/Xv/Ire94LWz7wOipUeGsP10H5rWYVR71wls6RB6dP095Wa8uRcXLWNc0soktaRrJ0n5hehhNRy5d1ia3wseTpHI6nT/KyU2AjxHpPxKjG5mtEGQ3XTbaE4aGmWyI8uWqvpXYOy5zuOXpsplaRABB89joi6C6QQQDM8t90MpOzdIHpyQOIgQOZ1J05rLIc6I3EQDtssYaSXO29T66eqh8JMDwnfXdWQyOPMzodeUrG+sHmQTqdNUlVxbSLgSYGY+iUxDBEGNdNlAcuzDTQee6UkQRG3mg4gESB5xy/ZJnac0kDT4qNpPmkAgwdtVguavdU3OkuI01CfO3UlwB9NVqcYuRSt3BriZEBRllqbTMd3TQFwrXDqjgTmcTC2FF+WGgAeQVK1p5teZK2dGi0GXac1x4R05NhZMD3AkgR1Pmtq002MMNdmGx5LTUpDvAZA11HNbKnmdSOfQ84XThWGRalcFsDcmdAlpUS7UuMfBWaVOgQCN+o93+U7e6J0O533V9I2DWBsRPqmqgkeYThsM10g8/zUqACSDHmrz0pa9M+zpin3PjW4sXOht9aObHVzCHD5SvpGdF8e9nWMfwXjjBr6Yay6Yxx6sd4T+a+wnaEjpovK+TNZbdfFdwJSlEoLnagTCVE7oE6IASlJhFKSgEqIEqIACmSBMCgdpTrFKcGUDJgeSQFFB5x9oLGP4Z2eV7Zrsr7+sygPNo8TvyXye5ueoQvevtO4zmucHwhrv+XTfcvHm45R8gV4FTqeKTst+KItM62c4ERCxUzWtH5mkwtpRbmaCNtlkdbCo0tyyPNdcxY3ILW6p1gA/wAJGok8/oK26m7LqDljQjnutW6xykmmC3lr71Zs7urSzMqBruWp8wtcb9VnZ+ll1BtRxAcN/wAWiwutMjmlrspMbH0VqnUbcA/hI6a9E4tXUwPFGYdJ6K8iu1ajcV6bw10ubMGTygbrYNAcyACdgRHKFjbRIDnSCBHr9aKEvZSGUSRp0V5Fa0PENoHUKjj+ETIXK0zAhdlj733mGVCxhDmxmXFgwuLnms46OG7xWGu6FHMVhDlM6rtppZa8cwszTmaRzjRUw5ZabxPSURpmtakMiR01KtB52J2WtLjTquA5rPTrbboWNnR1GnRXGbu8RdIPhn1Wqo1RGohX6FU5iA4TqNvVaY1nlF+MsgGdT791kOYmXTLufXdYGOJYAeRgn69Uwecszm1Ek/t71vKysaHGaZtMQbXbpJkreWVXvWA6SRP7/r8VQx+iK1k2oAczTP5LFgF0XUu7J1aYH16gLKfjnpe/ljt0FIljwJ10+vkPitRijgzGHHQtrMB9Y0jTflA5mFs2OBAkwep+v9PwWjxqqRiVE7EgiM2Xfz5eqv8AJ/21eH+y+2qckyc0k5mxmka6cs34p2aMw3WotWmtXFQBozGQG7DyHkrFzXDbMgQS5oadI8M6afhHMDeQ4lZcGtzVeBp9fX5ri4ZuujO6jZVa/wDDrGW6Vagin5efw19SFWtTsAJgnToq19c/e7tzw6abBlp+nX3zKNJ5a1onUa6e9du3PptaWWWwYzQJ5bhWA0ztJjnvtutda13OePFqdPmFeYczGiDG09dlfGq2GdTzGC1x0nbfU6pyxoAgu9didvkoQ7LJlw3jnsd/NPLmkgx6kDXVX0qTLDYB845FAguBkOJb0Kji7KMpHWPd1WJoOnPWQZUAXDpt3tABzADpOolIam2uaANZ38/ropXecunNzYPSEjqjxpAjnAUX2megfpPltzQOg3AkSJWN51APuWOrUhpGiranQ1LiBoRttC53FbjvKuQbBbK6usjHHSQFoCTVqEncmVzc+fWo24sftZtDq0azyW1ptc8tAG4WroljCBPwW3snh5bqQmC2S3TbkBAcJ3PzVgPc7/1IGsdDqlc3uh3hy66wUjqlSs4hpAHkI6radMTB2wAcY5/BW7YBjPECDE/ksFCkKe4cT5BOa7KQJqvLI6rSf9oq1Tq5nHUbc+SW6rtYwyGj0O6onEJfFu1z37AkaLLQsLi5f3lUgA7coS5W9RWY67rNZVXU6zKomaRDgSOYMj8l9t4fdtvsPtbthlteiyqD1zNB/VfFrabKdMNZMHTXmvqzspxI4p2e4JXJlzKHcO9WEt/IBcnzMNSVtwZbtdalJUlBcDpQpSoSgTCCEpVEpKAEqKFRAAUwSIgoMgRBhICmBlA8oiUgKj6raNN1VxhrAXE+Q1QfKHbvixxbtFxKmHSy0DLVvllbr8yV5tUpGnJk6rcY/evxfHb+9e4k3Nw+qT6uJVN7A4amV2cePTPKsNpduZAnUGRK21CoXjzGk/XJak0MuwBlW6FXKBoZ/NdGDLJs4addAZ5jl9FJUoU3QQ2CBJMb7bKUntI0cCPy5LO0CoYjfYjz/wB1tGW1dlu6k45H5SRKuUQ9o8UiCRvPXRAPY1wkh3v+uqs27qb/AGSHTyJ2n/dXxitqldS2oXN0k7g8vRVmXoFT+YS5gEEcwtpXZRaczpj3gei1lW1t3zkqQfVKTVNUda1cwYRLxBB5rhL+h92vKtPkHGPRddUsHUpIqtiNieXKVzGMkuvJ55Rsub5P9dtuH3qKMqIaqLi/kdOjAp83NY0ZV5lEaZXuzFp5xBRBKxgyE7TAV9izSqwIO42WxoPBIMwVqWb6K3b1SHDRTjVco3NKptBmYkz6aLI0jSWdNJ9FSoVmmCRv/jVW6b9NYB00+C6MaxsGs1tai5hmCNB8FztlV+5YhlcYaTB/ddM0jXl9brnsbt+5uO8aInVV5Z/yTx/p0tKpLZ0IO4+P+fiuYxq47y9mQcvkttZXoq2Obchuvkef5D4rnLup3ldzvNV5894aOLHWS9Uq98xjWkmDmOu0/mTuT1lbtjXWmH5RGeqcvoI1P6fFafCLV9esxo3iSegH7Lb3BD6rmt0ZTOVo3gaqOHHWO08l3dKrGAOADdAP2WRo8J0Ea/qsjGa5ozeY92qNRrQ3c+fzWmlNmoZ80hkwZ3213VunX9k5jMjflsq9vABAJEHY8k4MRqI01j0V8fStbBtTQFzi47yNDsVmyg5ppggmIBHXkqdN7WgZjl0jQyDvqspe2SY1bycZG/Xl6LTalCq0CIMjoNIStMt0mSYJ6eoRe4vO2XyMyFjf4fxNMiZUhKpksbG5LjKR45wDy0Kx16v87LoYGpjqsD6hmIPLkqX2tD1XnQfLoqtapAkkI1qkDMQNeS1lzdHkVTKrYzbFf15GUHfdUmaSVKjy90lRrSdgVx3LebpxmpowcZV20unUo5iZVVlBzo2lXbbDX1Dq4xzgK82rlpebiTXw2pIaNpKusvP5f8lhqEjYBYbTDqDXDLTBfpo4SVsAy5a4Na/ID+EHXly0XRjKytjC2he1TqWW7DuTqfgsjbG3ZUBrV31eRA+vcsjLarP8yoQPP3fv1WSnSpsbJcSehKvMWdyOH0mmKdADoTusoe9x1cVGCmNoEfLVPPhBjQgFaxSleCWbRz9F9D/Z6xD7zwZc2ZOtpeuAHk9ocPnK+d6r9DJ1PXkV7V9m64ObHLbNIc2jWAnzc2fyXN8ub42nBfye2pS5RzuSC8p2ollElKTCCEpZUJQJQSdVEFECtPJNKiiAog6qKIHBXO9ouJnB+BsbvGuyvbava0+bvCPzUUUz2PjRrv5pHmrbCCJdqN1FF6HH6YZg+kJLssDl/shTpTIlwg9FFFr9s/peo0i3KQ3Uax8FnadIYPENwTA+tFFFtGdYqtvWczO0ACdlVe2tRJybfD8lFEsJROL12MyuJIOv18UG3drXeO8oQd5bI0UUVJldrai19yo1GGpRdUDYktc4rFw3hDMTxW4H3elUZTMS4SFFFx/5W2cPTu/xeMvN273BuzzDLguqV7dhcTHsgSf0XU0ezPAyB39hb1dNi0KKL5vHK/t9Bnhj+mGp2ScLXFQCphFu2f6Jb+RXY4H2OcF2tmO6wa0Lo1c9uYn4yoourhytvdc2fHjPpyXaB9nbDMZoVLrh6mywvWiQ1oim/wAiOXqF844/w5i3C1+6xxeyq2tZpIGceF3mDsQoou3jysunDz4SdxSYZWekfFCii7I5Kv0HAEb9dvRX2PhpADc3PZRRb4MM2ZtQRy9NFrcba19AGBI6KKK+f9VMfbT2t06ix9MEwVgaO8q68yoouP3JK6PXbsMLtvuWHuuXt8VQeH0WGjDiI3JmD0lRRdl6kkc292rDWDK3WNPcDoiWZxI5AyB7/qVFFaIpqTQ10DWdp9d/VIY3aBynyOiiimjLReA0g6RvDRHNZgdDObXYxPNRRTFaheROYQ4a6GEtw7M4Ts0aB4hRRXitUKrgar3SN/fosL6jGnfRRRZZNJ6ay8uQOeq1dSoXGVFFy82VkdHHJoKerlZb0jZRRZ8fpbJnoxm1V5t223H8wECVFFvgyrM3GbcAeIjaR8FbtsQtHAQ8axII9FFFpMqi4Rdo5atPNRLSI2gTsPLzSms+mPFMHTUfXVRRasddn++BpzOBDdSD5boG/OUAN1HM/BRRR5VbUBralUtOuuwIXsn2eXijxLiNIGBUsAd94qD91FFXmn/yqML+ce9oEqKLyHcUkBKTKiiAIKKIFcdFFFEH/9k=" alt="Nishant Vatnal">
+      <div class="links">
+        <a class="btn" href="https://www.linkedin.com/in/nishant-vatnal-9b3006285" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/nishantrv333" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn gold" id="cvBtn">View my CV</button>
+      </div>
+    </div>
+    <div>
+      <h3>Nishant Vatnal</h3>
+      <div class="role">Analyst &nbsp;·&nbsp; Birmingham and London, UK</div>
+      <p>I work with market data, financial models and dashboards. My background is analytics rather than property, which is the point of this page. I wanted to take a real building, real market reports, and build the whole thing end to end, from the raw rent evidence to a lease by lease cash flow a reader can stress test in the browser.</p>
+      <p>I hold an MSc in Business Analytics from the University of Birmingham. Most of my work so far has been turning messy datasets into something someone can act on, whether that is a research team checking data quality or a business leader deciding where to spend.</p>
+      <div class="stats">
+        <div class="stat"><b>30%</b><span>Better accuracy in dataset selection at ReviveBattery B.V</span></div>
+        <div class="stat"><b>25%</b><span>Faster turnaround on analysis at Blackmont Consulting</span></div>
+        <div class="stat"><b>20%</b><span>More reliable reporting through checking sources against each other</span></div>
+      </div>
+      <div class="skills">
+        <span class="sk">Lease by lease modelling</span><span class="sk">Levered and unlevered IRR</span><span class="sk">Debt sizing and cover</span>
+        <span class="sk">Sensitivity grids</span><span class="sk">Excel</span><span class="sk">Python</span><span class="sk">SQL</span>
+        <span class="sk">Power BI</span><span class="sk">Tableau</span><span class="sk">Chart.js</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Index Tower, DIFC &nbsp;·&nbsp; Investment analysis by Nishant Vatnal &nbsp;·&nbsp; August 2026</span>
+  <span>Prepared as a work sample. Not investment advice.</span>
+</footer>
+</div>
+
+<div class="overlay" id="cvModal" role="dialog" aria-modal="true" aria-label="Curriculum vitae">
+  <div class="cv-shell">
+    <div class="cv-bar">
+      <span class="t">Curriculum vitae</span>
+      <span style="display:flex;gap:9px">
+        <button class="btn" id="cvPrint">Print or save as PDF</button>
+        <button class="btn" id="cvClose">Close</button>
+      </span>
+    </div>
+    <div class="paper">
+      <p class="nm">Nishant Vatnal</p>
+      <p class="ct">Investment Analyst &nbsp;|&nbsp; nishantrv333@gmail.com &nbsp;|&nbsp;
+        <a href="https://www.linkedin.com/in/nishant-vatnal-9b3006285" target="_blank" rel="noopener">linkedin.com/in/nishant-vatnal-9b3006285</a> &nbsp;|&nbsp;
+        <a href="https://github.com/nishantrv333" target="_blank" rel="noopener">github.com/nishantrv333</a></p>
+      <h4>Experience</h4>
+      <div class="job"><span>ReviveBattery B.V</span><span>Birmingham, UK</span></div>
+      <div class="job2"><span>Research Analyst</span><span>November 2025 to February 2026</span></div>
+      <ul>
+        <li>Built and maintained models in Excel and Python covering operational, market and industry data, testing each assumption against published figures and improving the accuracy of dataset selection by 30%.</li>
+        <li>Produced reports and dashboards that turned market data into a clear recommendation, giving stakeholders a single view they could act on.</li>
+        <li>Worked with industry experts and data providers to check figures and settle differences between sources, improving the reliability of reported numbers by 20%.</li>
+      </ul>
+      <div class="job"><span>Blackmont Consulting</span><span>London, UK</span></div>
+      <div class="job2"><span>Business Consultant</span><span>February 2025 to June 2025</span></div>
+      <ul>
+        <li>Analysed performance, customer and market data across UK and European markets in Excel, Power BI and Tableau, sizing opportunities and finding the gaps worth acting on.</li>
+        <li>Turned that analysis into structured reports for business leaders, including scenario views that showed how the outcome moved when the key assumptions changed.</li>
+        <li>Ran several analytical projects at once and cut turnaround time by 25% by tightening the workflow and standardising how results were reported.</li>
+      </ul>
+      <h4>Education</h4>
+      <div class="ed"><b>University of Birmingham</b><div>M.Sc | Business Analytics</div><div>Sept 2024 to Sept 2025</div></div>
+      <div class="ed"><b>Shri Dharmasthala Manjunatheshwara College of Engineering and Technology (SDMCET)</b><div>B.E | Electronics and Communications</div><div>Aug 2019 to July 2023</div></div>
+      <h4>Skills &amp; Abilities</h4>
+      <div class="sk-line"><b>Investment Analysis:</b> Lease by Lease Cash Flow Modelling · Levered and Unlevered IRR · Yield on Cost and Exit Pricing · Debt Sizing and Cover Ratios · Sensitivity and Scenario Grids</div>
+      <div class="sk-line"><b>Data &amp; Visualisation:</b> Excel · SQL · Python · Power BI · Tableau · Structured &amp; Unstructured Data</div>
+      <div class="sk-line"><b>Research:</b> Market Research · Comparable Evidence · Data Collection · Source Checking · Research Reporting</div>
+      <div class="sk-line"><b>Delivery &amp; Technology:</b> Investment Memos · Interactive Dashboards · Workflow Automation · AI Assisted Analysis</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const box=document.getElementById('floors');
+  for(let f=1;f<=80;f++){
+    const d=document.createElement('div');
+    d.className='fl'+((f>=5&&f<=29)?' office':'')+((f===12||f===14)?' owned':'');
+    box.appendChild(d);
+  }
+})();
+
+const charts=[];
+(function(){
+  const tabs=[...document.querySelectorAll('.tab')];
+  function show(name){
+    tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.p===name)));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+name));
+    setTimeout(()=>charts.forEach(c=>c.resize()),40);
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>show(t.dataset.p));
+    t.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+      e.preventDefault();
+      const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
+      n.focus(); show(n.dataset.p);
+    });
+  });
+})();
+
+(function(){
+  const m=document.getElementById('cvModal');
+  const open=()=>{m.classList.add('on');document.body.style.overflow='hidden';};
+  const close=()=>{m.classList.remove('on');document.body.style.overflow='';};
+  document.getElementById('cvBtn').addEventListener('click',open);
+  document.getElementById('cvClose').addEventListener('click',close);
+  document.getElementById('cvPrint').addEventListener('click',()=>window.print());
+  m.addEventListener('click',e=>{if(e.target===m)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+
+(function(){
+  const b=document.getElementById('fBtn'), f=document.getElementById('formulas');
+  b.addEventListener('click',()=>{
+    const open=f.hasAttribute('hidden');
+    if(open){f.removeAttribute('hidden');f.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    else{f.setAttribute('hidden','');b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    b.setAttribute('aria-expanded',String(open));
+    b.textContent=open?'Hide the formulas':'Show the formulas';
+  });
+})();
+
+const SAND='#e8b879', AQUA='#6fd6e0', GRID='rgba(255,255,255,.075)';
+Chart.defaults.color='#8ba5b7';
+Chart.defaults.font.family="'IBM Plex Mono', monospace";
+Chart.defaults.font.size=11;
+Chart.defaults.font.weight=300;
+function fade(ctx,hex,a,b){const g=ctx.createLinearGradient(0,0,0,290);g.addColorStop(0,hex+a);g.addColorStop(1,hex+b);return g;}
+const baseOpts={responsive:true,maintainAspectRatio:false,
+  interaction:{mode:'index',intersect:false},
+  plugins:{legend:{position:'bottom',labels:{boxWidth:8,boxHeight:8,usePointStyle:true,pointStyle:'circle',padding:18}},
+    tooltip:{backgroundColor:'rgba(5,22,34,.95)',borderColor:'rgba(255,255,255,.2)',borderWidth:1,
+      titleColor:'#fff',bodyColor:'#cfe0ea',padding:12,cornerRadius:10,usePointStyle:true}},
+  scales:{x:{grid:{color:GRID,drawTicks:false},border:{display:false}},
+          y:{grid:{color:GRID,drawTicks:false},border:{display:false}}}};
+const YEARS=['2021','2022','2023','2024','2025','2026'];
+
+(function(){
+  const c=document.getElementById('rentChart').getContext('2d');
+  charts.push(new Chart(c,{type:'line',
+    data:{labels:YEARS,datasets:[
+      {label:'DIFC prime',data:[240,285,350,420,480,537],borderColor:SAND,backgroundColor:fade(c,'#e8b879','42','00'),
+        fill:true,tension:.35,borderWidth:2.5,pointBackgroundColor:SAND,pointRadius:3.5,pointHoverRadius:6},
+      {label:'Dubai average',data:[118,137,160,187,209,238],borderColor:AQUA,backgroundColor:fade(c,'#6fd6e0','30','00'),
+        fill:true,tension:.35,borderWidth:2.5,pointBackgroundColor:AQUA,pointRadius:3.5,pointHoverRadius:6}]},
+    options:{...baseOpts,scales:{...baseOpts.scales,y:{...baseOpts.scales.y,beginAtZero:true,ticks:{callback:v=>'AED '+v}}},
+      plugins:{...baseOpts.plugins,tooltip:{...baseOpts.plugins.tooltip,
+        callbacks:{label:x=>x.dataset.label+': AED '+x.parsed.y+' psf'}}}}}));
+})();
+
+(function(){
+  const c=document.getElementById('capChart').getContext('2d');
+  charts.push(new Chart(c,{type:'line',
+    data:{labels:YEARS,datasets:[
+      {label:'Dubai offices, all grades',data:[8.5,8.2,7.8,7.3,6.8,6.4],borderColor:AQUA,
+        backgroundColor:fade(c,'#6fd6e0','30','00'),fill:true,tension:.35,borderWidth:2.5,
+        pointBackgroundColor:AQUA,pointRadius:3.5,pointHoverRadius:6},
+      {label:'DIFC prime offices',data:[7.9,7.5,7.0,6.5,6.1,5.8],borderColor:SAND,backgroundColor:'transparent',
+        borderDash:[5,4],fill:false,tension:.35,borderWidth:2.5,pointBackgroundColor:SAND,pointRadius:3.5,pointHoverRadius:6}]},
+    options:{...baseOpts,scales:{...baseOpts.scales,y:{...baseOpts.scales.y,min:5,max:9,ticks:{callback:v=>v.toFixed(1)+'%'}}},
+      plugins:{...baseOpts.plugins,tooltip:{...baseOpts.plugins.tooltip,
+        callbacks:{label:x=>x.dataset.label+': '+x.parsed.y.toFixed(1)+'%'}}}}}));
+})();
+
+/* ================= lease by lease model ================= */
+const GFA=43056, NLA=36600, PSF=5000;
+const PRICE=GFA*PSF, FEES=.075, BASIS=PRICE*(1+FEES);
+const LOAN=PRICE*.50, R1=.055, AMORT=25, EQUITY=BASIS-LOAN;
+const ERV0=440, TERM=3;
+const DOWN=.3167, LETPCT=.05125, FITOUT=17.5;
+const OPEXPSF=18, SCVAC=32, BAD=.01, RESPSF=4, SELL=.02;
+const RENTROLL=[
+  {n:'Suite A',f:'Floor 12 north',a:9150,p:405,e:2},
+  {n:'Suite B',f:'Floor 12 south',a:7320,p:425,e:3},
+  {n:'Suite C',f:'Floor 14 north',a:7320,p:445,e:5},
+  {n:'Suite D',f:'Floor 14 south',a:5490,p:465,e:6},
+  {n:'Suite E',f:'Floor 12 east', a:4390,p:415,e:4},
+  {n:'Vacant', f:'Floor 14 east', a:2930,p:0,  e:2}
+];
+const pmt=(bal,r,n)=>bal*r/(1-Math.pow(1+r,-n));
+
+function build(g,cap,r2){
+  const erv=t=>ERV0*Math.pow(1+g,t-1);
+  const st=RENTROLL.map(s=>({...s}));
+  const rows=[]; let bal=LOAN; const P1=pmt(LOAN,R1,AMORT); let P2=null;
+  for(let t=1;t<=10;t++){
+    let inc=0,let_=0,fit=0,exp=0;
+    st.forEach(s=>{
+      if(t===s.e){
+        const nr=erv(t);
+        inc+=s.a*nr*(1-DOWN);
+        let_+=s.a*nr*LETPCT;
+        fit+=s.a*FITOUT*Math.pow(1.03,t-1);
+        exp+=s.a; s.p=nr; s.e=t+TERM;
+      } else { inc+=s.a*s.p; }
+    });
+    const vac=st.reduce((x,s)=>x+(s.p===0?s.a:0),0);
+    const opex=OPEXPSF*NLA*Math.pow(1.04,t-1)+SCVAC*vac*Math.pow(1.04,t-1)+BAD*inc;
+    const noi=inc-opex;
+    const res=RESPSF*NLA*Math.pow(1.03,t-1);
+    const rate=(t<=5)?R1:r2;
+    if(t===6) P2=pmt(bal,r2,AMORT-5);
+    const P=(t<=5)?P1:P2;
+    const interest=bal*rate, principal=P-interest;
+    rows.push({t,erv:erv(t),inc,opex,noi,let_,fit,res,interest,principal,pay:P,
+      cf:noi-let_-fit-res-P,bal:bal-principal,occ:inc/(NLA*erv(t)),exp});
+    bal-=principal;
+  }
+  const e11=ERV0*Math.pow(1+g,10), inc11=NLA*e11*.96;
+  const opex11=OPEXPSF*NLA*Math.pow(1.04,10)+SCVAC*NLA*.04*Math.pow(1.04,10)+BAD*inc11;
+  const noi11=inc11-opex11, exitGross=noi11/cap;
+  return {rows,exitGross,noi11,balance:bal,P1,
+    lev:[-EQUITY].concat(rows.map((r,i)=>i===9?r.cf+exitGross*(1-SELL)-bal:r.cf)),
+    unlev:[-BASIS].concat(rows.map((r,i)=>i===9?r.noi-r.let_-r.fit-r.res+exitGross*(1-SELL):r.noi-r.let_-r.fit-r.res))};
+}
+function irr(cf){
+  const npv=r=>cf.reduce((s,v,i)=>s+v/Math.pow(1+r,i),0);
+  let lo=-.95,hi=3,mid=0;
+  if(npv(lo)<0) return NaN;
+  for(let i=0;i<200;i++){mid=(lo+hi)/2;(npv(mid)>0)?lo=mid:hi=mid;}
+  return mid;
+}
+const m0=n=>'AED '+(n/1e6).toFixed(1)+'m';
+const n0=n=>Math.round(n).toLocaleString('en-US');
+const pc=n=>isNaN(n)?'n/a':(n*100).toFixed(1)+'%';
+
+/* rent roll table, static */
+(function(){
+  const letArea=RENTROLL.reduce((x,s)=>x+(s.p>0?s.a:0),0);
+  const totRent=RENTROLL.reduce((x,s)=>x+s.a*s.p,0);
+  let h='<thead><tr><th>Suite</th><th>Lettable area</th><th>Passing rent</th><th>Rent a year</th><th>Share of income</th><th>Against market</th><th>Lease ends</th></tr></thead><tbody>';
+  RENTROLL.forEach(s=>{
+    const rent=s.a*s.p;
+    const vsm=s.p===0?'empty':((s.p/ERV0-1)*100).toFixed(1)+'%';
+    h+='<tr'+(s.p===0?' class="sub"':'')+'><td class="lbl">'+s.n+'<small>'+s.f+'</small></td>'+
+       '<td>'+n0(s.a)+' sq ft</td>'+
+       '<td>'+(s.p?'AED '+s.p:'not let')+'</td>'+
+       '<td>'+(rent?n0(rent):'0')+'</td>'+
+       '<td>'+(rent?(rent/totRent*100).toFixed(0)+'%':'0%')+'</td>'+
+       '<td style="color:'+(s.p===0?'var(--warn)':(s.p<ERV0?'var(--good)':'var(--sand)'))+'">'+vsm+'</td>'+
+       '<td>'+(s.p?'Year '+s.e:'available')+'</td></tr>';
+  });
+  h+='</tbody><tfoot><tr><td>Total</td><td>'+n0(NLA)+' sq ft</td><td>AED '+(totRent/letArea).toFixed(0)+
+     '</td><td>'+n0(totRent)+'</td><td>100%</td><td>'+((totRent/letArea/ERV0-1)*100).toFixed(1)+
+     '%</td><td>3.8 yrs avg</td></tr></tfoot>';
+  document.getElementById('rrTable').innerHTML=h;
+})();
+
+/* expiry profile chart, static */
+(function(){
+  const st=RENTROLL.map(s=>({...s})); const byYear=Array(10).fill(0);
+  for(let t=1;t<=10;t++){ st.forEach(s=>{ if(t===s.e){byYear[t-1]+=s.a; s.e=t+TERM;} }); }
+  const c=document.getElementById('expChart').getContext('2d');
+  charts.push(new Chart(c,{type:'bar',
+    data:{labels:['Y1','Y2','Y3','Y4','Y5','Y6','Y7','Y8','Y9','Y10'],
+      datasets:[{label:'Lettable sq ft up for renewal',data:byYear,
+        backgroundColor:byYear.map(v=>v>15000?'rgba(232,144,140,.55)':'rgba(232,184,121,.42)'),
+        borderColor:byYear.map(v=>v>15000?'rgba(232,144,140,.9)':'rgba(232,184,121,.85)'),
+        borderWidth:1,borderRadius:5}]},
+    options:{...baseOpts,plugins:{...baseOpts.plugins,legend:{display:false},
+      tooltip:{...baseOpts.plugins.tooltip,callbacks:{label:x=>n0(x.parsed.y)+' sq ft, '+(x.parsed.y/NLA*100).toFixed(0)+'% of the space'}}},
+      scales:{...baseOpts.scales,y:{...baseOpts.scales.y,beginAtZero:true,ticks:{callback:v=>(v/1000).toFixed(0)+'k'}}}}}));
+})();
+
+const cfCtx=document.getElementById('cfChart').getContext('2d');
+const cfChart=new Chart(cfCtx,{data:{labels:['Y1','Y2','Y3','Y4','Y5','Y6','Y7','Y8','Y9','Y10'],datasets:[
+  {type:'bar',label:'Net operating income',data:[],backgroundColor:'rgba(111,214,224,.4)',
+    borderColor:'rgba(111,214,224,.85)',borderWidth:1,borderRadius:5,order:2},
+  {type:'line',label:'Cash after the loan',data:[],borderColor:SAND,backgroundColor:SAND,
+    tension:.25,borderWidth:2.5,pointRadius:3,pointHoverRadius:6,order:1}]},
+  options:{...baseOpts,scales:{...baseOpts.scales,y:{...baseOpts.scales.y,beginAtZero:true,ticks:{callback:v=>(v/1e6).toFixed(0)+'m'}}},
+    plugins:{...baseOpts.plugins,tooltip:{...baseOpts.plugins.tooltip,
+      callbacks:{label:x=>x.dataset.label+': AED '+n0(x.parsed.y)}}}}});
+charts.push(cfChart);
+
+const LINES=[
+  ['Market rent, per sq ft',r=>'AED '+r.erv.toFixed(0)],
+  ['Rent collected',r=>n0(r.inc)],
+  ['Collected vs full market rent',r=>(r.occ*100).toFixed(0)+'%'],
+  ['Non recoverable costs',r=>'('+n0(r.opex)+')'],
+  ['Net operating income',r=>n0(r.noi),true],
+  ['Letting costs',r=>r.let_?'('+n0(r.let_)+')':'0'],
+  ['Fit out contributions',r=>r.fit?'('+n0(r.fit)+')':'0'],
+  ['Reserve for works',r=>'('+n0(r.res)+')'],
+  ['Loan interest',r=>'('+n0(r.interest)+')'],
+  ['Loan repaid',r=>'('+n0(r.principal)+')'],
+  ['Cash to investor',r=>n0(r.cf),true],
+  ['Loan outstanding',r=>n0(r.bal)]
+];
+
+const G_STEPS=[0,2.5,5,7.5,10], C_STEPS=[5.5,6,6.5,7,7.5];
+function heat(v){
+  if(isNaN(v)) return 'rgba(255,255,255,.04)';
+  const t=Math.max(0,Math.min(1,(v-0)/20));
+  const r=Math.round(232-(232-127)*t), gg=Math.round(144+(211-144)*t), b=Math.round(140+(165-140)*t);
+  return 'rgba('+r+','+gg+','+b+','+(0.14+0.3*t).toFixed(2)+')';
+}
+
+function render(){
+  const g=parseFloat(document.getElementById('growth').value)/100;
+  const cap=parseFloat(document.getElementById('exit').value)/100;
+  const r2=parseFloat(document.getElementById('refi').value)/100;
+  document.getElementById('growthOut').textContent=(g*100).toFixed(2)+'%';
+  document.getElementById('exitOut').textContent=(cap*100).toFixed(2)+'%';
+  document.getElementById('refiOut').textContent=(r2*100).toFixed(2)+'%';
+
+  const m=build(g,cap,r2);
+  const lev=irr(m.lev), unlev=irr(m.unlev);
+  const totalIn=m.lev.slice(1).reduce((a,b)=>a+b,0);
+  const covers=m.rows.map(r=>r.noi/r.pay);
+  const minCover=Math.min(...covers);
+  const val5=m.rows[5].noi/cap;
+  const ltv6=m.rows[4].bal/val5;
+
+  document.getElementById('irrOut').textContent=pc(lev);
+  document.getElementById('uirrOut').textContent=pc(unlev);
+  document.getElementById('emOut').textContent=(totalIn/EQUITY).toFixed(2)+'x';
+  document.getElementById('exitValOut').textContent=m0(m.exitGross);
+  document.getElementById('cocOut').textContent=pc(m.rows[0].cf/EQUITY);
+  document.getElementById('dscrOut').textContent=covers[0].toFixed(2)+'x';
+  document.getElementById('mindscrOut').textContent=minCover.toFixed(2)+'x';
+  document.getElementById('ltvOut').textContent=(ltv6*100).toFixed(0)+'%';
+
+  const gap=(lev-unlev)*100, t=document.getElementById('levText');
+  if(isNaN(lev)||isNaN(unlev)){
+    t.innerHTML='The equity is wiped out at these settings, so a return cannot be worked out.';
+  }else if(gap>0.2){
+    t.innerHTML='The loan <b>adds '+gap.toFixed(1)+' points</b> of return here, taking '+pc(unlev)+' in cash up to <b>'+pc(lev)+'</b> on equity. That only works because the building is growing in value faster than the 5.5% the loan costs. Lowest interest cover across the ten years is <b>'+minCover.toFixed(2)+'x</b>.';
+  }else if(gap<-0.2){
+    t.innerHTML='The loan <b>costs '+Math.abs(gap).toFixed(1)+' points</b> of return here, pulling '+pc(unlev)+' in cash down to <b>'+pc(lev)+'</b> on equity. Growth is not covering the cost of the money, so the borrowing is working against the investor. Lowest interest cover is <b>'+minCover.toFixed(2)+'x</b>.';
+  }else{
+    t.innerHTML='The loan is doing almost nothing here. '+pc(unlev)+' in cash against <b>'+pc(lev)+'</b> on equity. This is the point where borrowing stops helping and starts hurting. Lowest interest cover is <b>'+minCover.toFixed(2)+'x</b>.';
+  }
+
+  cfChart.data.datasets[0].data=m.rows.map(r=>r.noi);
+  cfChart.data.datasets[1].data=m.rows.map(r=>r.cf);
+  cfChart.update('none');
+
+  let h='<thead><tr><th>Line</th>';
+  m.rows.forEach(r=>h+='<th>Year '+r.t+'</th>');
+  h+='</tr></thead><tbody>';
+  LINES.forEach(([label,fn,emph])=>{
+    h+='<tr'+(emph?' class="emph"':'')+'><td class="lbl">'+label+'</td>';
+    m.rows.forEach(r=>h+='<td>'+fn(r)+'</td>');
+    h+='</tr>';
+  });
+  document.getElementById('cfTable').innerHTML=h+'</tbody>';
+
+  const gNow=Math.round(g*1000)/10, cNow=Math.round(cap*10000)/100;
+  let s='<thead><tr><th class="rh">Growth \\ Exit</th>';
+  C_STEPS.forEach(c=>s+='<th>'+c.toFixed(1)+'%</th>');
+  s+='</tr></thead><tbody>';
+  G_STEPS.forEach(gs=>{
+    s+='<tr><th class="rh">'+gs.toFixed(1)+'%</th>';
+    C_STEPS.forEach(cs=>{
+      const v=irr(build(gs/100,cs/100,r2).lev)*100;
+      const here=(Math.abs(gs-gNow)<1.26 && Math.abs(cs-cNow)<0.26);
+      s+='<td class="'+(here?'here':'')+'" style="background:'+heat(v)+'">'+(isNaN(v)?'n/a':v.toFixed(1)+'%')+'</td>';
+    });
+    s+='</tr>';
+  });
+  document.getElementById('sensTable').innerHTML=s+'</tbody>';
+}
+document.getElementById('growth').addEventListener('input',render);
+document.getElementById('exit').addEventListener('input',render);
+document.getElementById('refi').addEventListener('input',render);
+document.getElementById('reset').addEventListener('click',()=>{
+  document.getElementById('growth').value=5;
+  document.getElementById('exit').value=6.5;
+  document.getElementById('refi').value=5.5;
+  render();
+});
+render();
+</script>
+</body>
+</html>
