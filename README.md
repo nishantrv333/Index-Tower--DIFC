@@ -2,7 +2,7 @@
 
 An interactive dashboard that works out whether buying two office floors in Dubai's financial district would make money over ten years.
 
-Built by Nishant Vatnal. Open `index-tower-difc-investment-analysis.html` in any browser.
+Built by Nishant Vatnal. Open `https://nishantrv333.github.io/Index-Tower--DIFC/` in any browser.
 
 ## The question I set out to answer
 
